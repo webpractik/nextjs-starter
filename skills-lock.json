@@ -1,83 +1,104 @@
 {
-    "version": 2,
     "skills": {
         "fixing-accessibility": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
             "computedHash": "50fe52aae0661c5aef2d1ed868bbfcda877ce96a6ec16ffa1c8a77dc83ea9695",
-            "installMode": "copy"
+            "installMode": "copy",
+            "source": "../../.agents/skills",
+            "sourceType": "local"
         },
         "modern-web-guidance": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "9e69ce00dc314b64f6664031b70295ea46c7de93ac682c624808df6e48e08b66",
-            "installMode": "copy"
+            "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+            "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
+            "installMode": "copy",
+            "skillPath": "skills/modern-web-guidance/SKILL.md",
+            "source": "GoogleChrome/modern-web-guidance",
+            "sourceType": "github"
         },
         "modular-react": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
             "computedHash": "fba0a150167b2951384a160a007728742cd215aa79324c9e6ace1d40899fd49a",
-            "installMode": "copy"
+            "installMode": "copy",
+            "source": "../../.agents/skills",
+            "sourceType": "local"
         },
         "next-cache-components-adoption": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "2bf109a8693bb67ba45e05a531021bda876fafe048e764ffffe1bb1c460ec286",
-            "installMode": "copy"
+            "commit": "fcd5c7341a972a5ce90b208c975cf7df44e471ea",
+            "computedHash": "faf158a901777faa978d0999ee785a6579ee22eea2f43447962d0b53ff183b14",
+            "installMode": "copy",
+            "ref": "canary",
+            "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+            "source": "vercel/next.js",
+            "sourceType": "github"
         },
         "next-cache-components-optimizer": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "88f1a9480dbb67bca44060e50fc45559d1bd70c2e7e766a44d015568634a9868",
-            "installMode": "copy"
+            "commit": "fcd5c7341a972a5ce90b208c975cf7df44e471ea",
+            "computedHash": "fb37bb1709345039ee9e172ad97df5e80d49c6066f57ba00fb80e660fac3a85f",
+            "installMode": "copy",
+            "ref": "canary",
+            "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+            "source": "vercel/next.js",
+            "sourceType": "github"
         },
         "next-dev-loop": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "abe7b5e77b26f95ab21304b10ce1003a41e4e75b601505d76c8a0294e33a450d",
-            "installMode": "copy"
+            "commit": "fcd5c7341a972a5ce90b208c975cf7df44e471ea",
+            "computedHash": "7295a064e578716744de10dd24bff2b9a289354bb7c0fa525330201d44696b6c",
+            "installMode": "copy",
+            "ref": "canary",
+            "skillPath": "skills/next-dev-loop/SKILL.md",
+            "source": "vercel/next.js",
+            "sourceType": "github"
         },
         "next-partial-prefetching-adoption": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "a9ac6534a71de4bc7a43b84fbaa42e1ddeb091fe8db71c9c97038d949df22e0f",
-            "installMode": "copy"
+            "commit": "fcd5c7341a972a5ce90b208c975cf7df44e471ea",
+            "computedHash": "1a94ef23cbb2966e1745b57a9034f6d8efb22ff01f111ca096ad023b26b862e3",
+            "installMode": "copy",
+            "ref": "canary",
+            "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
+            "source": "vercel/next.js",
+            "sourceType": "github"
         },
         "next-partial-prefetching-optimizer": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "6f8bc71150496e962da7bd0615640e8c866e50a913d0c801294dc46e38f5fae1",
-            "installMode": "copy"
+            "commit": "fcd5c7341a972a5ce90b208c975cf7df44e471ea",
+            "computedHash": "c4d4d98b669a36694762293387d9a14a4242daa025453a21d766311e5eda759e",
+            "installMode": "copy",
+            "ref": "canary",
+            "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
+            "source": "vercel/next.js",
+            "sourceType": "github"
         },
         "tanstack-query": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
             "computedHash": "294dffb72c9859928bb23531b234ec81c212066be091887ccf446e263b679171",
-            "installMode": "copy"
+            "installMode": "copy",
+            "source": "../../.agents/skills",
+            "sourceType": "local"
         },
         "typescript-magician": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
             "computedHash": "61c5ae79e5591227fa87a34e7866d3ba9080414ca0f518054e7803b5914790b9",
-            "installMode": "copy"
+            "installMode": "copy",
+            "source": "../../.agents/skills",
+            "sourceType": "local"
         },
         "vercel-composition-patterns": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "c89c3437575fa66085858a37999ba8bfdc599d62c84fd97aa97e85cf37b7ac71",
-            "installMode": "copy"
+            "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+            "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+            "installMode": "copy",
+            "skillPath": "skills/composition-patterns/SKILL.md",
+            "source": "vercel-labs/agent-skills",
+            "sourceType": "github"
         },
         "vercel-react-best-practices": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
-            "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
-            "installMode": "copy"
+            "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+            "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+            "installMode": "copy",
+            "skillPath": "skills/react-best-practices/SKILL.md",
+            "source": "vercel-labs/agent-skills",
+            "sourceType": "github"
         },
         "vitest": {
-            "source": "../../.agents/skills",
-            "sourceType": "local",
             "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
-            "installMode": "copy"
+            "installMode": "copy",
+            "source": "../../.agents/skills",
+            "sourceType": "local"
         }
-    }
+    },
+    "version": 2
 }
