@@ -9,10 +9,13 @@ it('создаёт заголовок нужного уровня и сохра�
             Настройки
         </Typography>,
     )
+
     await expect
         .element(screen.getByRole('heading', { level: 2, name: 'Настройки' }))
         .toHaveAttribute('id', 'section-title')
+
     await screen.rerender(<Typography variant="span">Описание</Typography>)
+
     expect(screen.getByText('Описание').element().tagName).toBe('SPAN')
     await expect.element(screen.getByRole('heading')).not.toBeInTheDocument()
 })

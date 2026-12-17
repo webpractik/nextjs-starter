@@ -104,12 +104,14 @@ it('форматирует введённую дату и отражает вн�
     const typedDate = screen.getByRole('textbox', { name: 'Typed date' })
 
     await userEvent.type(typedDate, '31122026')
+
     await expect.element(typedDate).toHaveValue('31.12.2026')
     await expect
         .element(screen.getByRole('status', { name: 'Typed date value' }))
         .toHaveTextContent('31.12.2026')
 
     await screen.getByRole('button', { name: 'Set external date' }).click()
+
     await expect.element(typedDate).toHaveValue('15.01.2027')
 })
 
@@ -140,9 +142,12 @@ it('форматирует дату по заданной локали и огр
     const configuredDate = screen.getByRole('textbox', { name: 'Configured date' })
 
     await userEvent.type(configuredDate, '12312019')
+
     await expect.element(configuredDate).toHaveValue('01/01/2020')
+
     await configuredDate.clear()
     await userEvent.type(configuredDate, '12312031')
+
     await expect.element(configuredDate).toHaveValue('12/31/2030')
 })
 
@@ -162,6 +167,7 @@ it('после потери фокуса помечает поле даты и �
     expect(touchedDuringBlur).toBe('false')
 
     const requiredField = requiredDate.element().closest('[data-slot="field"]')
+
     await expect.poll(() => requiredField?.getAttribute('data-touched')).toBe('true')
 
     const description = screen.getByText('Use eight digits.')
@@ -272,12 +278,14 @@ it('форматирует российский номер и отражает �
     const russianPhone = screen.getByRole('textbox', { name: 'Russian phone' })
 
     await userEvent.type(russianPhone, '9991234567')
+
     await expect.element(russianPhone).toHaveValue('+7 999 123-45-67')
     await expect
         .element(screen.getByRole('status', { name: 'Russian phone value' }))
         .toHaveTextContent('+7 999 123-45-67')
 
     await screen.getByRole('button', { name: 'Set external phone' }).click()
+
     await expect.element(russianPhone).toHaveValue('+7 912 345-67-89')
     await expect.element(russianPhone).toHaveAttribute('type', 'tel')
     await expect.element(russianPhone).toHaveAttribute('inputmode', 'tel')
@@ -289,6 +297,7 @@ it('форматирует номер по альтернативной конф
     const usPhone = screen.getByRole('textbox', { name: 'US national phone' })
 
     await userEvent.type(usPhone, '2025550123')
+
     await expect.element(usPhone).toHaveValue('(202) 555-0123')
 })
 
@@ -308,6 +317,7 @@ it('после потери фокуса помечает поле телефо�
     expect(touchedDuringBlur).toBe('false')
 
     const requiredField = requiredPhone.element().closest('[data-slot="field"]')
+
     await expect.poll(() => requiredField?.getAttribute('data-touched')).toBe('true')
 
     const description = screen.getByText('Include all ten national digits.')

@@ -23,9 +23,11 @@ it('показывает подсказку при наведении и скр�
     const trigger = screen.getByRole('button', { name: 'Подсказка' })
 
     await userEvent.hover(trigger)
+
     await expect.element(screen.getByRole('tooltip')).toHaveTextContent('Дополнительные сведения')
 
     await userEvent.unhover(trigger)
+
     await expect.element(screen.getByRole('tooltip')).not.toBeInTheDocument()
 })
 
@@ -34,6 +36,7 @@ it('показывает подсказку при фокусе и закрыв�
     const trigger = screen.getByRole('button', { name: 'Подсказка' })
 
     trigger.element().focus()
+
     await expect.element(screen.getByRole('tooltip')).toBeVisible()
 
     await userEvent.keyboard('{Escape}')

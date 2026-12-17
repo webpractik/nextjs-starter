@@ -11,14 +11,19 @@ it('сохраняет переключённое boolean-значение и о
         </FieldStory>,
     )
     const control = screen.getByRole('switch', { name: 'Уведомления' })
+
     await expect.element(control).not.toBeChecked()
+
     await control.click()
+
     await expect.element(control).toBeChecked()
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: true')
+
     await screen.rerender(
         <FieldStory defaultValue={false}>
             <SwitchField label="Уведомления" disabled />
         </FieldStory>,
     )
+
     await expect.element(screen.getByRole('switch', { name: 'Уведомления' })).toBeDisabled()
 })

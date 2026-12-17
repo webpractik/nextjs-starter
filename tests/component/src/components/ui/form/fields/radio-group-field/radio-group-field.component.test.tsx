@@ -17,10 +17,15 @@ it('связывает подписи вариантов и сохраняет �
             />
         </FieldStory>,
     )
+
     await expect.element(screen.getByRole('radiogroup', { name: 'Канал' })).toBeVisible()
+
     const sms = screen.getByRole('radio', { name: 'SMS' })
+
     await expect.element(sms).toHaveAccessibleDescription('Мгновенные уведомления')
+
     await sms.click()
+
     await expect.element(sms).toBeChecked()
     await expect.element(screen.getByRole('radio', { name: 'Архив' })).toBeDisabled()
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: sms')

@@ -11,5 +11,6 @@ it('связывает подпись с полем и переводит фок
         </>,
     )
     await screen.getByText('Имя').click()
+
     await expect.element(screen.getByRole('textbox', { name: 'Имя' })).toHaveFocus()
 })

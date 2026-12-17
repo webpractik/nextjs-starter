@@ -20,6 +20,7 @@ it('предоставляет общий кэш запросов дочерни
             <Consumer />
         </QueryProvider>,
     )
+
     await expect.poll(() => screen.getByText('Проект загружен').elements()).toHaveLength(2)
     expect(queryFn).toHaveBeenCalledTimes(1)
 })

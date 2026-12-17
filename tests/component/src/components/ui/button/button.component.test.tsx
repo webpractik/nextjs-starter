@@ -10,13 +10,18 @@ it('активируется с клавиатуры и блокирует де�
     const button = screen.getByRole('button', { name: 'Сохранить' })
     button.element().focus()
     await userEvent.keyboard('{Enter}')
+
     expect(onClick).toHaveBeenCalledTimes(1)
+
     await screen.rerender(
         <Button disabled onClick={onClick}>
             Сохранить
         </Button>,
     )
+
     await expect.element(button).toBeDisabled()
+
     await userEvent.keyboard('{Enter}')
+
     expect(onClick).toHaveBeenCalledTimes(1)
 })

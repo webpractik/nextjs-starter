@@ -16,6 +16,7 @@ it('стрелкой выбирает следующий доступный ва
     const basic = screen.getByRole('radio', { name: 'Базовый' })
     basic.element().focus()
     await userEvent.keyboard('{ArrowDown}')
+
     await expect.element(screen.getByRole('radio', { name: 'Профессиональный' })).toBeChecked()
     await expect.element(basic).not.toBeChecked()
     await expect.element(screen.getByRole('radio', { name: 'Архивный' })).toBeDisabled()

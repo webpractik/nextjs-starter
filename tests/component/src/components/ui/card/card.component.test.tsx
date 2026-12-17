@@ -26,6 +26,7 @@ it('сохраняет заголовок, описание, содержимо�
         </Card>,
     )
     const card = screen.getByRole('region', { name: 'Проект' })
+
     await expect.element(card).toHaveAttribute('data-size', 'sm')
     await expect.element(card).toMatchTextContent('Рабочее пространство')
     await expect.element(card).toMatchTextContent('Три участника')

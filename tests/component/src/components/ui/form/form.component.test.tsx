@@ -157,6 +157,7 @@ it('валидирует Zod-схемой все поля и отправляе�
     await userEvent.keyboard('{ArrowRight}')
 
     await expect.element(submit).toBeEnabled()
+
     await submit.click()
 
     await expect

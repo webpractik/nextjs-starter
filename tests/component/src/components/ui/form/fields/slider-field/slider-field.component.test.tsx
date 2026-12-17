@@ -14,6 +14,7 @@ it('обновляет значение формы с клавиатуры и п
     const slider = screen.getByRole('slider', { name: 'Готовность' })
     slider.element().focus()
     await userEvent.keyboard('{ArrowRight}')
+
     await expect.element(slider).toHaveValue('41')
     await expect.element(screen.getByText('41%')).toBeVisible()
     await expect

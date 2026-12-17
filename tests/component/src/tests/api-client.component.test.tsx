@@ -29,7 +29,9 @@ it('компонует сгенерированные Query options с наст�
             <PetConsumer client={client} />
         </QueryClientProvider>,
     )
+
     await expect.element(page.getByRole('status')).toHaveTextContent('Browser Pixel')
+
     queryClient.clear()
 })
 
@@ -42,15 +44,20 @@ it('переключает cookie mock mode между запросами одн
     vi.stubGlobal('fetch', fetch)
     const client = createClient()
     const first = await getPetById({ client, path: { petId: 'one' }, throwOnError: true })
+
     expect(first.data.name).toBe('Network Pixel')
+
     await cookieStore.set({ name: 'mock-mode', path: '/', sameSite: 'lax', value: 'true' })
     await cookieStore.set({ name: 'mock-scenario', path: '/', sameSite: 'lax', value: 'default' })
     const mocked = await getPetById({ client, path: { petId: 'one' }, throwOnError: true })
+
     expect(mocked.response.headers.get('x-mock-mode')).toBe('true')
     expect(mocked.data.name).not.toBe('Network Pixel')
     expect(fetch).toHaveBeenCalledTimes(1)
+
     await cookieStore.delete({ name: 'mock-mode', path: '/' })
     const last = await getPetById({ client, path: { petId: 'one' }, throwOnError: true })
+
     expect(last.data.name).toBe('Network Pixel')
     expect(fetch).toHaveBeenCalledTimes(2)
 })

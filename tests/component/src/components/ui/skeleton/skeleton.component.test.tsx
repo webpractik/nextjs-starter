@@ -8,6 +8,7 @@ it('позволяет скрыть декоративный placeholder от в
         <Skeleton aria-hidden="true" data-testid="placeholder" className="h-8 w-24" />,
     )
     const skeleton = screen.getByTestId('placeholder')
+
     await expect.element(skeleton).toHaveAttribute('aria-hidden', 'true')
     await expect.element(skeleton).toHaveClass('h-8')
     await expect.element(skeleton).toHaveClass('w-24')

@@ -28,6 +28,7 @@ it('показывает несколько toast, выполняет дейст
     await screen.getByRole('dialog', { name: 'Second notification' }).hover()
 
     await screen.getByRole('button', { name: 'Undo' }).click()
+
     expect(action).toHaveBeenCalledTimes(1)
 
     manager.update(toastId, { description: 'The updated description' })
@@ -45,6 +46,7 @@ it('показывает несколько toast, выполняет дейст
     }
 
     await closeButton.click()
+
     await expect.element(screen.getByText('Changes saved')).not.toBeInTheDocument()
     await expect.element(screen.getByText('Second notification')).toBeVisible()
 })
@@ -65,8 +67,10 @@ it('переводит promise-toast из загрузки в успех или 
     })
 
     await expect.element(screen.getByText('Uploading report')).toBeVisible()
+
     resolveUpload('report.pdf')
     await trackedUpload
+
     await expect.element(screen.getByText('Uploaded report.pdf')).toBeVisible()
 
     let rejectUpload: (_reason: Error) => void = () => undefined
@@ -80,7 +84,9 @@ it('переводит promise-toast из загрузки в успех или 
     })
 
     await expect.element(screen.getByText('Uploading archive')).toBeVisible()
+
     rejectUpload(new Error('Network unavailable'))
+
     await expect(trackedFailure).rejects.toThrow('Network unavailable')
     await expect
         .element(screen.getByText('Upload failed: Error: Network unavailable'))

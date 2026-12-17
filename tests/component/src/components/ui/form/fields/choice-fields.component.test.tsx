@@ -68,6 +68,7 @@ it('синхронизирует checkbox и switch с boolean-состояни�
 
     await expect.element(checkbox).not.toBeChecked()
     await expect.element(checkbox).toHaveAccessibleDescription('Required before submitting.')
+
     await checkbox.click()
     await userEvent.tab()
 
@@ -81,6 +82,7 @@ it('синхронизирует checkbox и switch с boolean-состояни�
     await expect
         .element(switchControl)
         .toHaveAccessibleDescription('Controls workspace availability.')
+
     await switchControl.click()
     await userEvent.tab()
 

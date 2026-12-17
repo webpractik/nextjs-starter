@@ -15,9 +15,12 @@ it('сохраняет ввод и связывает ошибку валида�
         </FieldStory>,
     )
     const input = screen.getByRole('textbox', { name: 'Название' })
+
     await expect.element(input).toHaveAccessibleDescription('Название задачи Введите Готово')
+
     await input.fill('Готово')
     await userEvent.tab()
+
     await expect.element(input).toHaveAttribute('aria-invalid', 'false')
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: Готово')
 })

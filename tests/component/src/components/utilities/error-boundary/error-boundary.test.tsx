@@ -58,6 +58,7 @@ describe('граница ошибок', () => {
         const view = await render(<RecoverableContent onError={onError} onReset={onReset} />)
 
         await expect.element(view.getByText(errorMessage)).toBeVisible()
+
         await view.getByRole('button', { name: 'Попробовать еще' }).click()
 
         await expect.element(view.getByText('Содержимое восстановлено')).toBeVisible()

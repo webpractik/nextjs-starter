@@ -13,6 +13,7 @@ it('форматирует российский номер и сохраняет
     )
     const input = screen.getByRole('textbox', { name: 'Телефон' })
     await userEvent.type(input, '79991234567')
+
     await expect.element(input).toHaveValue('+7 999 123-45-67')
     await expect.element(input).toHaveAttribute('type', 'tel')
     await expect.element(input).toHaveAttribute('autocomplete', 'tel')

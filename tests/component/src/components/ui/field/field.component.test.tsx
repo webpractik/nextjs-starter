@@ -21,6 +21,7 @@ it('связывает группу полей, подпись и описани
             </Field>
         </FieldSet>,
     )
+
     await expect.element(screen.getByRole('group', { name: 'Контакты' })).toBeInTheDocument()
     await expect
         .element(screen.getByRole('textbox', { name: 'Почта' }))
@@ -38,8 +39,11 @@ it('устраняет повторяющиеся ошибки и скрывае
         />,
     )
     const alert = screen.getByRole('alert')
+
     await expect.element(alert).toMatchTextContent('Обязательное поле')
     expect(alert.element().querySelectorAll('li')).toHaveLength(2)
+
     await screen.rerender(<FieldError errors={[]} />)
+
     await expect.element(screen.getByRole('alert')).not.toBeInTheDocument()
 })

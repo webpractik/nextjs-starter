@@ -10,6 +10,7 @@ it('сохраняет содержимое и семантику передан
         </Badge>,
     )
     const link = screen.getByRole('link', { name: 'Готово' })
+
     await expect.element(link).toHaveAttribute('href', 'https://example.com/status')
     await expect.element(link).toHaveAttribute('data-variant', 'secondary')
 })

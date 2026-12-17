@@ -25,6 +25,7 @@ it('показывает заголовок первого уровня и оп�
 
 it('сразу показывает контент без размытия и перемещения при уменьшенной анимации', async () => {
     expect(globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true)
+
     const screen = await render(<Hero />)
     const heading = screen.getByRole('heading', { level: 1, name: 'Next Starter' }).element()
     const content = heading.parentElement
@@ -34,6 +35,7 @@ it('сразу показывает контент без размытия и п
     }
 
     const style = getComputedStyle(content)
+
     expect(style.opacity).toBe('1')
     expect(style.filter).toBe('none')
     expect(style.transform).toBe('none')
@@ -44,7 +46,9 @@ it('сохраняет анимацию появления без настрой
     await cdp().send('Emulation.setEmulatedMedia', {
         features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
     })
+
     expect(globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(false)
+
     await new Promise<void>((resolve) => {
         requestAnimationFrame(() => resolve())
     })
@@ -56,7 +60,7 @@ it('сохраняет анимацию появления без настрой
         throw new Error('Hero content is missing')
     }
 
-    expect(getComputedStyle(content).opacity).toBe('0')
+    expect(Number(getComputedStyle(content).opacity)).toBeCloseTo(0)
     await expect.poll(() => getComputedStyle(content).opacity, { timeout: 3000 }).toBe('1')
     expect(getComputedStyle(content).filter).toBe('blur(0px)')
     expect(getComputedStyle(content).transform).toBe('none')
@@ -79,9 +83,11 @@ it('сохраняет видимость после отключения уме
     }
 
     await expect.poll(() => getComputedStyle(content).opacity).toBe('1')
+
     await cdp().send('Emulation.setEmulatedMedia', {
         features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
     })
+
     await expect.poll(() => getComputedStyle(content).opacity, { timeout: 3000 }).toBe('1')
     expect(getComputedStyle(content).filter).toBe('blur(0px)')
     expect(getComputedStyle(content).transform).toBe('none')

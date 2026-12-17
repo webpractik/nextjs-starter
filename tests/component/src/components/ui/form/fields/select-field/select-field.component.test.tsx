@@ -18,10 +18,13 @@ it('сохраняет выбранную опцию и оставляет от�
         </FieldStory>,
     )
     await screen.getByRole('combobox', { name: 'Проект' }).click()
+
     await expect
         .element(screen.getByRole('option', { name: 'Архив' }))
         .toHaveAttribute('aria-disabled', 'true')
+
     await screen.getByRole('option', { name: 'Второй' }).click()
+
     await expect
         .element(screen.getByRole('combobox', { name: 'Проект' }))
         .toMatchTextContent('Второй')

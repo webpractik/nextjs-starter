@@ -16,6 +16,7 @@ it.each([
             <span>Пример</span>
         </FieldStory>,
     )
+
     await expect
         .element(screen.getByRole('status'))
         .toHaveTextContent(`Значение формы: ${expected}`)
@@ -33,6 +34,7 @@ it('сбрасывает изменённое значение при смене
             <TextField label="Название" />
         </FieldStory>,
     )
+
     await expect.element(screen.getByRole('textbox', { name: 'Название' })).toHaveValue('Второй')
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: Второй')
 })

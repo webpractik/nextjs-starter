@@ -38,11 +38,14 @@ it('показывает данные вложения и не запускае�
     await expect.element(screen.getByText('Uploading · 64%')).toBeVisible()
     await expect.element(screen.getByText('PDF', { exact: true })).toBeVisible()
     await expect.element(trigger).toHaveAttribute('type', 'button')
+
     await screen.getByRole('button', { name: 'Remove contract.pdf' }).click()
+
     expect(onAction).toHaveBeenCalledTimes(1)
     expect(onOpen).not.toHaveBeenCalled()
 
     await trigger.click()
+
     expect(onOpen).toHaveBeenCalledTimes(1)
 })
 
@@ -87,6 +90,8 @@ it('показывает изображение и ошибку, сохраня�
     await expect.element(screen.getByText('Upload failed: connection lost')).toBeVisible()
 
     expect(group.element().scrollWidth).toBeGreaterThan(group.element().clientWidth)
+
     group.element().scrollLeft = group.element().scrollWidth
+
     await expect.poll(() => group.element().scrollLeft).toBeGreaterThan(0)
 })

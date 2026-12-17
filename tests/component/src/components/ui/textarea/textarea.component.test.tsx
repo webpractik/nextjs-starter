@@ -8,9 +8,12 @@ it('сохраняет многострочный ввод, callback и readOnly
     const screen = await render(<Textarea aria-label="Описание" onChange={onChange} />)
     const textarea = screen.getByRole('textbox', { name: 'Описание' })
     await textarea.fill('Первая строка\nВторая строка')
+
     await expect.element(textarea).toHaveValue('Первая строка\nВторая строка')
     expect(onChange).toHaveBeenCalled()
+
     await screen.rerender(<Textarea aria-label="Описание" aria-invalid="true" readOnly />)
+
     await expect.element(textarea).toHaveAttribute('readonly')
     await expect.element(textarea).toHaveAttribute('aria-invalid', 'true')
 })

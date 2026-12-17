@@ -13,6 +13,7 @@ it('маскирует восемь цифр и сохраняет формат�
     )
     const input = screen.getByRole('textbox', { name: 'Дата' })
     await userEvent.type(input, '31122026')
+
     await expect.element(input).toHaveValue('31.12.2026')
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: 31.12.2026')
 })

@@ -109,6 +109,7 @@ it('обновляет select и radio, сохраняет callback закрыт
     const radioGroup = screen.getByRole('radiogroup', { name: 'Notification channel' })
 
     await expect.element(select).toHaveAccessibleDescription('Choose the primary library.')
+
     await select.click()
     await screen.getByRole('option', { name: 'TanStack Query' }).click()
 

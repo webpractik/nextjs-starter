@@ -12,6 +12,7 @@ it('сохраняет многострочный текст в состояни
     )
     const input = screen.getByRole('textbox', { name: 'Описание' })
     await input.fill('Первая строка\nВторая строка')
+
     await expect.element(input).toHaveValue('Первая строка\nВторая строка')
     await expect
         .element(screen.getByRole('status'))

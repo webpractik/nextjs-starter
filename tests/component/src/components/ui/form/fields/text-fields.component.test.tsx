@@ -99,11 +99,15 @@ it('синхронизирует текстовое поле с внешним �
     const input = screen.getByRole('textbox', { name: 'Project name' })
 
     await expect.element(input).toHaveValue('Initial project')
+
     await input.fill('Edited project')
+
     await expect.element(input).toHaveValue('Edited project')
 
     await screen.getByRole('button', { name: 'Set external name' }).click()
+
     await expect.element(input).toHaveValue('External name')
+
     onNameBlur.mockClear()
 
     await input.fill('')
@@ -121,10 +125,13 @@ it('синхронизирует textarea с пользовательскими 
     const textarea = screen.getByRole('textbox', { name: 'Summary' })
 
     await expect.element(textarea).toHaveValue('Initial summary')
+
     await textarea.fill('Edited summary')
+
     await expect.element(textarea).toHaveValue('Edited summary')
 
     await screen.getByRole('button', { name: 'Set external summary' }).click()
+
     await expect.element(textarea).toHaveValue('External summary')
 })
 
@@ -134,13 +141,17 @@ it('преобразует пустое число в undefined и примен�
     const budget = screen.getByRole('spinbutton', { name: 'Budget' })
 
     await expect.element(seats).toHaveValue(2)
+
     await seats.fill('')
+
     await expect
         .element(screen.getByRole('status', { name: 'Seats value' }))
         .toHaveTextContent('undefined')
 
     await expect.element(budget).toHaveValue(1.25)
+
     await budget.fill('2.5')
+
     await expect
         .element(screen.getByRole('status', { name: 'Budget value' }))
         .toHaveTextContent('250')

@@ -94,6 +94,7 @@ it('не фокусирует и не изменяет ползунок в от�
     const slider = screen.getByRole('slider', { name: 'Disabled confidence' })
 
     await expect.element(slider).toBeDisabled()
+
     slider.element().focus()
     await userEvent.keyboard('{ArrowRight}')
 

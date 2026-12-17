@@ -31,10 +31,12 @@ it('открывает диалог с доступными заголовком
     await screen.getByRole('button', { name: 'Редактировать профиль' }).click()
 
     const dialog = screen.getByRole('dialog', { name: 'Редактирование профиля' })
+
     await expect.element(dialog).toBeVisible()
     await expect.element(dialog).toHaveAccessibleDescription('Измените отображаемое имя.')
 
     await screen.getByRole('button', { name: 'Close' }).click()
+
     await expect.element(dialog).not.toBeInTheDocument()
 })
 
@@ -44,6 +46,7 @@ it('переводит фокус внутрь открытого диалога
 
     await trigger.click()
     const nameField = screen.getByRole('textbox', { name: 'Имя' })
+
     await expect.poll(() => document.activeElement).toBe(nameField.element())
 
     await userEvent.keyboard('{Escape}')

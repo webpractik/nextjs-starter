@@ -12,8 +12,11 @@ it('преобразует число и сохраняет заданное п�
     )
     const input = screen.getByRole('spinbutton', { name: 'Места' })
     await input.fill('12')
+
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: 12')
+
     await input.fill('')
+
     await expect.element(input).toHaveValue(null)
     await expect.element(screen.getByRole('status')).toHaveTextContent('Значение формы: null')
 })

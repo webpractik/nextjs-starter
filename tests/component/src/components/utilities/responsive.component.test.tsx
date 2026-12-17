@@ -26,17 +26,26 @@ it('обновляет видимые диапазоны при изменени
                 </Desktop>
             </>,
         )
+
         await expect.element(screen.getByText('Мобильный', { exact: true })).toBeVisible()
         await expect.element(screen.getByText('Планшет', { exact: true })).not.toBeInTheDocument()
+
         await page.viewport(800, 800)
+
         await expect.element(screen.getByText('Планшет', { exact: true })).toBeVisible()
         await expect.element(screen.getByText('Ноутбук', { exact: true })).not.toBeInTheDocument()
+
         await page.viewport(1100, 800)
+
         await expect.element(screen.getByText('Ноутбук', { exact: true })).toBeVisible()
         await expect.element(screen.getByText('Компьютер', { exact: true })).not.toBeInTheDocument()
+
         await page.viewport(1400, 800)
+
         await expect.element(screen.getByText('Компьютер', { exact: true })).toBeVisible()
+
         await page.viewport(375, 800)
+
         await expect.element(screen.getByText('Компьютер', { exact: true })).not.toBeInTheDocument()
         await expect.element(screen.getByText('Планшет', { exact: true })).not.toBeInTheDocument()
     } finally {

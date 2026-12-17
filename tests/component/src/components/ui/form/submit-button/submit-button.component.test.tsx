@@ -70,6 +70,7 @@ it('оставляет кнопку доступной без блокировк
     await input.fill('')
 
     await expect.element(button).toBeEnabled()
+
     await button.click()
 
     expect(onSubmit).not.toHaveBeenCalled()
