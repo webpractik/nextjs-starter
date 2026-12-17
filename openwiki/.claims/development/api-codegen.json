@@ -1,18 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ae3b42dadcc9ed2872bc7005c2503d2db18ec93765b87c65548e62271fa8a953",
+  "pageVersion": "sha256:debc425d8cc55c4a06322a93c9c1f74bbfd51159a5e865ccde69b947008857b7",
   "claims": [
     {
       "id": "claim_1098f724ef1a4970b788649fd1bbeff3",
-      "statement": "Pipeline проверяет и объединяет OpenAPI, запускает Kubb и проектную постобработку, дважды форматирует generated output и проверяет типы.",
+      "statement": "api:gen проверяет и объединяет OpenAPI, запускает Kubb и проектную постобработку, форматирует результат и проверяет типы.",
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:81b1b625cddfa7f91097b440e88ead198b4461610aa9aa72ab7e147d53350919"
+          "version": "repo-file-v1:sha256:f9ddd9dccfdce5dff7d4420f52391927905c941dcce20f64fe098c0291056a6f"
         },
         {
           "resource": "repo://src/api/generators/post-generate.ts",
           "version": "repo-file-v1:sha256:124daaa34ca033384268fcc4b11b71632c37bc66b0d68dfade40cee6c6304b5b"
+        },
+        {
+          "resource": "repo://src/api/kubb.config.ts",
+          "version": "repo-file-v1:sha256:863e97bba641c47922c8642c1a585b85a27e2048e12d6980a5647196d9fdf6b9"
         }
       ]
     },
@@ -23,20 +27,6 @@
         {
           "resource": "repo://src/api/client.ts",
           "version": "repo-file-v1:sha256:97489656d6b5c3f855d2cb97af4c6e2f6760a960c38b677c886678904fda0332"
-        }
-      ]
-    },
-    {
-      "id": "claim_1717b13719924119bc2e93e6947df57b",
-      "statement": "Схема UpdatePet отклоняет пустой объект согласно minProperties: 1.",
-      "evidence": [
-        {
-          "resource": "repo://src/api/openapi/components/schemas/update-pet.yaml",
-          "version": "repo-file-v1:sha256:9e76f587cb1a02abb1712327e75af1bb36f83ec6355d84be62e88e37152ee9ee"
-        },
-        {
-          "resource": "repo://tests/unit/src/api/schemas.test.ts#L17-L39",
-          "version": "repo-lines-v1:sha256:86869232eb54bd8f6a80ee1e649cc496648ecbd7359722bc951d4a58a643167b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjg5OTI2ZDIwOTFkYjA3Y2Y3NGMxOWYzMjg3ODdjMGM3ZDE5OWI3MDQ0MzE2MjdhNDhkOWI4M2QwZGZiZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOTRhOTA0YWM0OWIzMTU0ZDQ2NzJhNjZlODYyOWI4NmRhYzc0ZTNlMjkzN2JlNjkyN2FlM2RhMTFjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MjlhYWZlOTU2OTM2ODVhODEzNmQ4N2QxYjk0M2YyYjY0OTNjMDdiMjYxZWE5NDQyZDY0NGYwZDYxZTlkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzU2MzI0NjUyZjk3MjExZDljOTkxOGViZTE1OTM2MGZjYWU2MDg4NWNlNTNlZDI1YmNkNWZlYTQxNmVlMWMifQ"
         }
       ]
     },
@@ -53,6 +43,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:41:39.256Z"
+    "at": "2026-12-17T15:15:44.362Z"
   }
 }

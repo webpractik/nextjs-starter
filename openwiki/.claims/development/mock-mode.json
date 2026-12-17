@@ -1,20 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:88ddc92b9ba42425b46b2c9cf7d9146f1efd13d090a118e76748f642220d11d1",
+  "pageVersion": "sha256:e7f789dceff5a97f3191e641b53b98a5257e703711d805d060bdc597f3dbe67a",
   "claims": [
     {
       "id": "claim_a54b3e147c454552a690c384c07d992b",
-      "statement": "Runtime mocks перехватывают общий Fetch transport и нормализуют basePath перед сопоставлением generated маршрутов.",
+      "statement": "Runtime mocks возвращают сгенерированный ответ через общий транспорт SDK без сетевого запроса к backend.",
       "evidence": [
         {
           "resource": "repo://src/api/client-config.ts",
           "version": "repo-file-v1:sha256:041d8247d261d484660f67b6dab3c61b125fa9c1a3165951191496301a441141"
+        },
+        {
+          "resource": "repo://src/api/mock-client.ts",
+          "version": "repo-file-v1:sha256:ba0eff0d04d1aff543e7717def6a56953f3900df4142defd2d3623573ed76f57"
         }
       ]
     },
     {
       "id": "claim_ea6f2ee5217849168ace04a435848df5",
-      "statement": "Сценарий default содержит пустой список переопределений; mock routes сценария проверяются раньше generated маршрутов.",
+      "statement": "Переопределения выбранного сценария имеют приоритет над сгенерированными маршрутами.",
       "evidence": [
         {
           "resource": "repo://src/api/mock-client.ts",
@@ -29,6 +33,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T14:24:53.735Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

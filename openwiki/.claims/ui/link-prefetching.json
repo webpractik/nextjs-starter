@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3a6a34cb0de4a7b95551c08a5d69eac9a2f1053ce12e2748631c442556e949f7",
+  "claims": [
+    {
+      "id": "claim_aa19d1d6241e44c18d66df1b2f2381c7",
+      "statement": "ForesightLink включает предзагрузку внутренних ссылок по намерению пользователя. Prop prefetch обёртки по умолчанию true.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/utilities/foresight-link/index.tsx",
+          "version": "repo-file-v1:sha256:fade00e7612aefaddde35ca415f122426c3b14b32ffba0d49ceb0ef21293e04a"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f92396eb51c4e1dbba4d12f0954f3f2",
+      "statement": "ForesightLink не предзагружает внешние ссылки, ссылки-якоря, скачивания и переходы в другое окно.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/utilities/foresight-link/index.tsx",
+          "version": "repo-file-v1:sha256:fade00e7612aefaddde35ca415f122426c3b14b32ffba0d49ceb0ef21293e04a"
+        }
+      ]
+    },
+    {
+      "id": "claim_dde0da5e0b514416811f012d100b22d6",
+      "statement": "Production E2E проверяет сетевую предзагрузку выбранной ссылки, переход и отключение режима на desktop и touch.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/e2e/foresight.spec.ts",
+          "version": "repo-file-v1:sha256:06bbb5df437194ce7bbb9ed901a26477e982eb0e0cca15364fabcbada3887464"
+        }
+      ]
+    },
+    {
+      "id": "claim_3138c012c9a24d1e937fcc3abc531594",
+      "statement": "test:e2e:production собирает приложение с временными маршрутами, запускает standalone E2E и удаляет тестовые маршруты.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f9ddd9dccfdce5dff7d4420f52391927905c941dcce20f64fe098c0291056a6f"
+        },
+        {
+          "resource": "repo://tools/test-production-prefetch.mjs",
+          "version": "repo-file-v1:sha256:a3b81e5256b38855d95595ec06b8adc44a752090fb70adff6ca3f2acdc90bafb"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-17T15:07:48.284Z"
+  }
+}

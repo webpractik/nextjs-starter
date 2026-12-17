@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ba56a0cea65d20d8857de5ceb50b55f5e0eabbadb7efd7e5ccb56d3d896cf42e",
+  "claims": [
+    {
+      "id": "claim_2546037cd58f4e90b7fcecad09b5a7f2",
+      "statement": "npm run test:property запускает в Vitest unit-файлы с суффиксом .property.unit.test. Обычные test:unit и test включают их по общему шаблону.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L30-L38",
+          "version": "repo-lines-v1:sha256:567e12f451e9d18f8eccb4ea89c046b427ab2f30ec3068a8b1b79440edca787f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY1ODA3Nzk1ZWVjYTU2ZjcwMGU0YmU3ZmI5MGU2ZmYzYTdlYzJlM2YzYmFlZDQ4MTY5MWE0YjdkMjdkNTE0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZkNmEwNzgwNDE3ZjY0ZDY0ZWI2ZDcxMjMxYjUxNjgzYzQxZWQ3NzBkMjBlYjBiYzQzMWZlZWQwYWFkMGNhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFkZTg1NzU0YmYxNmRkNDViODlmY2Q2MzlkODBjYmRiMWRlMGM0NWE5OTM4ZmQ5YWFkYTNhMTE3MDBkYTAzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjlmMWZkNTY1YWUwMzdlMzU1ZGZjOTFhN2JhNzY1NTJkOWE4OTEzNzc4NDFiNzZmMmIzZTQzMmViYTY5YjE1NyJ9"
+        },
+        {
+          "resource": "repo://vitest.config.ts#L70-L81",
+          "version": "repo-lines-v1:sha256:5bce8e59e6e0ec1ea3128cce53423bcc51c1c6b9af114aeab6474283f9d3dcee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MDk0MjliMTVkYmEyN2M1ODZjYTNkYmVjYmU4ZDAzMjNkNTA5MTkxMjMwOTQwYjE5OGE0NjgyM2M1YTBiMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMDA0ZTYxNjVhODY3MTFiZThjOWU5ZDY3ZGU1ZTdjZjUyNjRkOTY2NWVkZmFjZTFlZDM3ZTg5YmIzZjU4ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0OGYwZWVhOTFmYmMwNGFmYTg1Njk2MTE2ZjgzZjhmNDM5Yzk3YmUxMjllMmI1NmNiYmQ3MDgyZTFiZjdkMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYWQ2NWI3MDI4OWRlOGQyYWY3OGM5MDhkNTZlMTlhOTY4NWFiNTYyNDE2YWRlZTA0N2JkODMxMjljNGNjNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76e3862bfa914fe29b65f9ee856dd1d7",
+      "statement": "Проверки свойств чтения cookie и заголовков используют it.prop из @fast-check/vitest.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/src/mock-mode/runtime.property.unit.test.ts",
+          "version": "repo-file-v1:sha256:b6d6f8ff30ba817a7b701fe0d375789ce2bcb6c8271389e132a8cf0f3d9dd743"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0014cb8e7cd4086857b0939fdb897c4",
+      "statement": "Проверки свойств HTTP-клиента охватывают сериализацию параметров пути и строки запроса.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/src/api/client.property.unit.test.ts",
+          "version": "repo-file-v1:sha256:2fb52daa414f45a3dc7c46f2007339b8e6f2ecb13cfda6d2e8a79ee834012e7b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-17T15:07:48.284Z"
+  }
+}

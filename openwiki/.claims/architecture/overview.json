@@ -1,31 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e332b2afc55a9aeac57b24209b085f7b224c80296f2d36dc17cd25fea5d955ae",
+  "pageVersion": "sha256:56049c9db6643feb732b80816b533fa9154829950cd4ca5d06934002bc416294",
   "claims": [
-    {
-      "id": "claim_456cc09cc15b452ea9bf4c573d922d5b",
-      "statement": "Приложение использует один корневой npm manifest и алиасы ~/*, @/* и #/* для корня, app и src.",
-      "evidence": [
-        {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:81b1b625cddfa7f91097b440e88ead198b4461610aa9aa72ab7e147d53350919"
-        },
-        {
-          "resource": "repo://tsconfig.json",
-          "version": "repo-file-v1:sha256:6fce16f423b410bd461abf6942c23e7b500a3d47b86d71d60dd9fd800e014b5c"
-        }
-      ]
-    },
-    {
-      "id": "claim_2c4025d4d7d049a988f9fccad4cd7180",
-      "statement": "Root layout использует русский язык, NuqsAdapter, QueryProvider, Toaster и FormDevtoolsProvider.",
-      "evidence": [
-        {
-          "resource": "repo://app/layout.tsx",
-          "version": "repo-file-v1:sha256:887f39045797e1c8d5fa70a561a10b07e02e6eff7aa244d9a358a6b2b4b1ab22"
-        }
-      ]
-    },
     {
       "id": "claim_1fbda40f11f948378f72d07efab1208a",
       "statement": "Архитектурный контракт принимает vertical slice: сценарий начинается рядом с маршрутом, а src/modules выделяется для бизнес-возможности минимум двух маршрутов.",
@@ -58,39 +34,25 @@
     },
     {
       "id": "claim_40592f088e5d4c8bbeb3808a4d07f177",
-      "statement": "Общий код не импортирует маршруты и модули, модули не импортируют друг друга, а общий index модуля сохраняет универсальные экспорты при отдельных server/client входах.",
+      "statement": "Общий код не импортирует маршруты и модули. Модули не импортируют друг друга. Публичные server и client входы разделяются по необходимости.",
       "evidence": [
         {
-          "resource": "repo://ARCHITECTURE.md#L28-L30",
-          "version": "repo-lines-v1:sha256:9c73ad46fa21ac4c3766b6394f6823ac3a6bd9b1af7547cbb8af44276345381a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVmMmVhODMyMTk2ZjVjMjRmNTdhZjhiNTA4Y2RkNTBlODE5YjQ1ZGFiY2Y4M2I4MGUwYzgyMjdmNjk3MGZmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4OGI4N2ZhMTVlODFjOTlkZjAxZjE3NzA0YzQ4MWRjNjQxY2NmZWYyMGNiNjk4NGNjNTkxMWQ2ZWE5ZDBjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk5ODRhNzU0YzJiNzQ0NzgxYTZlOWI5N2VlM2ViNTBlZTNkNWM1MTdjYzk5YWE4ZDFjZmYzMzkxMTQ5M2JlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2UyNWUxOThmNzA5NTE1M2E5ZDNkNTc1Zjg1MjE3NjBjODJjZjgyODY3NjQ5N2FmNWE1YTRmNzgwN2E3NjI1ZiJ9"
-        },
-        {
-          "resource": "repo://ARCHITECTURE.md#L91-L103",
-          "version": "repo-lines-v1:sha256:7b3cff3c12409dc247b4dd4230df0faa58d3025d7aca45c9f25162451dd65ae2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NTJkMDAzODYyMzA1M2QzMjNiZTgwYjk5NjFlYmRiZGE3MWZiNmZjMzI5ZTBjZTliZGJlOWYyYTkzZDM3NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDVjOTY5ODU5MmUxNjUzYTkzMjM0M2NmNmMwYmZhMGU3NDgzNDZiMDNjMWVmZTA5NTY5OTk2ZjQ0Nzk2YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyNzI2NTY0YjQxOGU4YmRhNzMyODQ3YTY4OWI5YjQ4Njc2ZmFjMDQyNmU1NjkzZTk5ODhkZjg3Nzg2MWNhNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMzQ5ZTE0NGQ5ZDdjZmMwZDE5MTAzZjY2MjZkZWM3MWU4ZDkxOGQyNjdmZTRmNzExMGY4ZDVmMTFkM2I0MTkifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_cfadb1f2f5724229bc205d8b982913ea",
-      "statement": "В универсальном API client-config серверные env читаются в серверной ветке; env/server не содержит маркера server-only.",
-      "evidence": [
-        {
-          "resource": "repo://src/api/client-config.ts#L1-L38",
-          "version": "repo-lines-v1:sha256:8fc133c5c30de9d2456d8f9c1b22e4adc80ee6b778b8a3f067cacd238c210bf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2M2E0MDA5NTI4M2FlNTkyNzQyMzdiNTIyYzhmMjA0ZDljNzM3OWNmZDA2YjYzZTJkYjY2NGVmMmExMGM4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZTVkNzljYzBiMDg1ZTU0NzIwOTVjYWEyOTQ3YzM0OTFkZDU4NTc3MDRkN2U4OTFiZTgwYmJiNjVhYjgwNjAifQ"
-        },
-        {
-          "resource": "repo://src/env/server.ts",
-          "version": "repo-file-v1:sha256:127198c2338a37da4bfab0167b3612bc0ac66fe822ee8b9d4904952effdae79f"
+          "resource": "repo://ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:a1447559b177d7016a74f0dfdc25f4e8b4f14a119dcd6a20e5749a8f006a9329"
         }
       ]
     },
     {
       "id": "claim_a1c75c5cda9a49d49264e4c644df5767",
-      "statement": "Контракт разделяет runtime-границу Next.js и чистое ядро: суффиксы не защищают импорт, новые секретные серверные адаптеры используют server-only, обычные callbacks и зависимости не передаются через RSC.",
+      "statement": "Новые серверные адаптеры с секретами используют server-only. Клиентская граница остаётся у интерактивного компонента.",
       "evidence": [
         {
-          "resource": "repo://ARCHITECTURE.md#L105-L131",
-          "version": "repo-lines-v1:sha256:bfee04dd70b9b50b95029608c6c309d4ca46d7dc600e44cae68e8755c26619a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NTY4ZjNkNWRiZDQ5OTY1MDg4MjU5MTFkNTg3OThiNjkzNDIxOWU5NDZjYzg5Y2E1OTU2N2JiMDY4Y2MxZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDQ1NzIxNzQ2YWZiM2E0M2JkNGQ2ZDljYTM1ODQxYWJmNzFlNDQ4MGQzYjc3YTk3YWZhYjQxOTI2ZWRiNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MWY1NzQzZWJkOTdjNDBjNDI1NDE1NGYwYmYxYTE4OTI2NWYyN2VkOWFlMDg2YTEyMDVlYjM4ODdmMWJlNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjNGUyNzU4MGZiODU5MGU3ZDNiMjg3MWI5ZTZjMTlkOTZkZDAyMDExMjA1OTlmZjU2ZmM4MzdlZDgyMmUxMzEifQ"
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:677fc49431378957bd081b4c53c57da558a97603c9d5e1aa77e0a5d27e15ee02"
+        },
+        {
+          "resource": "repo://ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:a1447559b177d7016a74f0dfdc25f4e8b4f14a119dcd6a20e5749a8f006a9329"
         }
       ]
     },
@@ -101,16 +63,6 @@
         {
           "resource": "repo://ARCHITECTURE.md#L133-L160",
           "version": "repo-lines-v1:sha256:3747ba3182a2c68c90a3577547bc1455f7fc9d175470137971c34641f32eb421:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMTViMzJiODM0M2UwMDE3ZDA2MzY1OTU3MzYwZmNkN2YzNTI3ODJlZjFiMWI0NjBiMDE2MjJiOGYyODcxOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNDIwODBmYjJmMGI2MDMyYzU4N2IyNTVkNTgxMGRhY2I2YzFjYWQzMzJhYWU5NmE0Y2I4OTBmYzBkMWI0ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZWFlODc2ZGVjOGY2MWNiZGJiYWVhMDMzMTRiOTNlNDNhNTQ5ODVlYWFmYTc0MmQxODgxNzcyZGI3YjU5M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMGJiOGI4NzczZDQyOGU0MDZhMDRhMjUyMTdhYTE3YmE0NDQyNGI2MWNkODVlMzk3MzQxNTNkZTQ2OTJhMjgifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_d00603e76b364e689beda63738cc9c1c",
-      "statement": "Контракт требует явной обработки ошибок submit и async обработчиков; error boundary обрабатывает ошибки рендера.",
-      "evidence": [
-        {
-          "resource": "repo://ARCHITECTURE.md#L72-L76",
-          "version": "repo-lines-v1:sha256:7456a792d97402bdcc35fa2a948a63a9e0aa6cf5a62b1f5024597a4ec563adcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk0OGZmNWE5ZmFiODViOWZhZGZlZjViY2NkOGExYTllZTI2YjM2NzEyN2NhNTUyYjQ1NDRlODIxZTVjN2I0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjliYWY0MTkyODlkZTA4ZWMxOWY0YjEyZjNmNGYwZDFkOTQ3MWUxZDkxZTNmZmFlZTg2MzYwMDQxZWVjN2RjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxYjkwMmQ1Y2Q2Mzk5NzI0NGI0YzhjMDQ3YjZkNGM4MzhhZTY1ZWNiOGUzOGMzNDRiMzczYTI0YThlYTNjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM0MDBlZTQ5YTMzY2RjMGRkNzU1M2IxZWIyOGRjOTAzYjhiMmM1YzExNjE0MzUyOWQwZTdkMTgyMjczNWZjYSJ9"
         }
       ]
     },
@@ -126,79 +78,39 @@
     },
     {
       "id": "claim_a42e35522d8544cdb2cb243e8c72bfaa",
-      "statement": "Тесты размещены в tests/unit и tests/component, stories только для src/components в stories/src/components с зеркальными путями; check:structure проверяет размещение, обязательные тесты компонентов src/components и app/**/_components, stories компонентов src/components и CSS Modules только в src/styles.",
+      "statement": "Размещение тестов, stories и стилей проверяет check:structure.",
       "evidence": [
         {
-          "resource": "repo://.storybook/main.ts#L10-L15",
-          "version": "repo-lines-v1:sha256:c71c9e3c6fb92b9bfcb48a7662c4c2ee2d2e7977146c55c642451d18dfac7f9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzNTVjOTE3YzA5M2IzNjk2OGEwYTZiOWUyYzIxYzIxOGIzNDgyZjYzMTYyMDgzNTI4Njc1MzUxYTU4Y2I0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxMDcyMDYyYjFhMGU1MTAxNWZjYzIyN2ZmYmQxZTgwZjE4Mjc0MGUxYzkwZmViZDQ2N2RiYjQzY2Q5ZWNlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVmNmRmZDBmM2YyNDMyOTgzYzdiN2YwOWJmNjUyMTQ3YzgzZGE5OWVmZTQwYjQ2ZTFmNjMyZDRjMjI0OTk0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JmZjEyMDI3N2Y2ZWVmMTQ5MTBmZmYyZGNiNzQ0OTE3OWE1NTE1YTVkMDUzMTE3YzNjYTUyYzNkYjFhZjNkZSJ9"
-        },
-        {
-          "resource": "repo://ARCHITECTURE.md#L162-L191",
-          "version": "repo-lines-v1:sha256:baf01238610f029703e54a8e70c9b0ef94e9a162a26f9511202a05eb5d644d7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OWU2NWVkNzU2MDhjOTRjY2VmOWRhZmU0ZTdhNDQ2ZjVlY2RmMTdlYTUwZDQ1YTVkZTQwZTkzMzk3YWI1NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNjEyYjc3YWQ1NjFkYTRkZjU5YWIwNDUyN2FhOTg0ZmQ3NmJhN2Y4YjlmM2VlYWI2NGE5ZTk0YTExYjEwNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNTY3OWQ0NWVmYTg2MjQxM2JjNmY3MzI0ZjAxOGQxMGQwZTNmNGFiNjkxOGExNjYwNjQ1MzMwYWMxMWNmMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyZTY5YzZjYzI1ZmVmOTdmMmI4NzNkNTIxNjk0ZDAyY2E5YTNmZDRkOTJmZGFlMjJkNGIzZDdiMjUzOTQ4MTAifQ"
+          "resource": "repo://ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:a1447559b177d7016a74f0dfdc25f4e8b4f14a119dcd6a20e5749a8f006a9329"
         },
         {
           "resource": "repo://tools/check-structure.mjs",
           "version": "repo-file-v1:sha256:8be2cd64864fe2258572e490ee4b559c5ef7b0b9af47dfc60e9d423db3b9cdbe"
-        },
-        {
-          "resource": "repo://vitest.config.ts#L129-L158",
-          "version": "repo-lines-v1:sha256:05f527819d872ccc667e1e0fb1b55d1c7cc1c6da3c632abba405e08176f36a33:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3Y2IzZDczZDVkMGFkZWFjNTM4NWRhNTRmMGIwZmRhYmEwZmU2NDk0YmQ3NzA3NThhZTY3MThmNDVmNjYxOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwOTNkY2UwMmZhM2U1YzBiOGMxYzg2YWM2N2U4NzYzZTNhMjQ5YWFhZDAxZjlhOGVkZTJkNjcyNzE1MGJkNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNDU5MDJhZjBkYzFhNjNmNTZhNTY3Mjg5ZWFiYmNjN2VlNjA1ZWY5YWZlYWViZDZkMmI0MjExZTg1OGE5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YTIxMmNkYmUxYzQ2MzIzN2ZjZjc5MjkzMzEzY2VhMWU3NzgyOTJkN2RjOGE4YjA4ZDNiODhhNDBkYTllZDkifQ"
         }
       ]
     },
     {
       "id": "claim_7bc524a295f3449f95ac86ad7e0d43e7",
-      "statement": "verify:fast и pre-commit включают check:structure и check:imports; автоматические проверки файлов и графа зависимостей не доказывают качество тестов, семантику бизнес-логики и корректность runtime-границ.",
+      "statement": "verify:fast и pre-commit включают check:structure и check:imports. Runtime-границы проверяются дополнительно.",
       "evidence": [
         {
-          "resource": "repo://ARCHITECTURE.md#L199-L222",
-          "version": "repo-lines-v1:sha256:c7a76031927c82612cee2d834a0c08c56f8a13585438f90d351325d7702fc2b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYmQzMTZmMWIzYTg4NWZiZWQ2ZDRjYzI4YWIwNjMyNmQ1MWM2M2MzMWM2NTJhNmUzODUyMzI0MWQzZTg1OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYjk3ZTRkNWE4YWUyMzUwZTY5YjM1MTg0YzhmN2I2YWVlZWM5NmZhYTNjN2JhODJiYzZiNzczN2FmZjhkNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMGQwZDI1ZTdhYTg2MDZiY2NlMDUwY2M4MjJhMDMzYjFhOWQwYTVhNjVkNGZhZDkzZjlhOTkwZDk4NzNjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMDAwYzdlY2U3ZGQxNTkyMjNiYzc5MGRmMmM3OGFmM2I4NTg1ODJkNjlmZTBkNGI1YTcwM2M0Zjk4ZWI2OTUifQ"
+          "resource": "repo://ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:a1447559b177d7016a74f0dfdc25f4e8b4f14a119dcd6a20e5749a8f006a9329"
         },
         {
-          "resource": "repo://lefthook.yml#L4-L11",
-          "version": "repo-lines-v1:sha256:be57f622f122611a4f87b02a6afa9514234c61d9b6e4a4a126ae7294839ae0d3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY0YmY0N2E0M2MzMTczODEzZjY3N2Y3NGRmMjNkNzcyN2YxMzVjMjUxNTJjNzFkYzkyOThmYWFkZmJlMDQ1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0NDI5YjhlMjA2ZTc4MTZmNTEwMGJjMzUwMDRiN2JhMWUyNzdiNjMwNTVjOGIyNGNiNzVlNDFjNzM1MDI5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAyZTE5ZTIzNWNjOTRiMzgyOWFmN2JiZDc3ZmEzNzZmODgyNmM4YjY4ODNmMDZhYzg4MjEzM2Q2NzRjMzA3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIyMTJiMzZiZTQzYWNhOTdmZDcyNjgwNWY3Yjc2Mzk1OTk3YjM3OTBhMTU4YWY3MTE1NDc5MWEzYTJkMWMyOSJ9"
+          "resource": "repo://lefthook.yml",
+          "version": "repo-file-v1:sha256:44fe5c4434af35452aefec6f4cc34055642e8b1155a2ecc2d76dc1ca44d989e6"
         },
         {
-          "resource": "repo://package.json#L17-L37",
-          "version": "repo-lines-v1:sha256:e49dac0c9ce98292dcf622dd2a72742b57cc9315c826eb35234fce1ce1729992:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiM2MyYzk2MjhjMjA3ZTU1YTFhNzdhZGQ3ZjY3YzE1ODUzZDAxMTQzZmJjODA2MjYyZmYxZWQ3MmI5OTYzZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzBkYjQ3MTc5MGMyYzZiMjE5NTAwM2Y3MWJhNGU4YTQ1YjBmOTFjNzc2MjA3ZjgwZWI0N2E4Y2VhODM3ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYmIzZmE3NjBjM2NlM2ZjYWM1NTA1NjdiYTBhNjY4ZDA1ZTU0YzMwMjQ5YjE0YWM5N2MwNmU4NThlZDg2OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YjRjNWM0NjA3OTEyOTgxNzIwNjQyYzU3OGYwYThjODQzNGU4ODUwOTA3MmJhMmQyZDFkNTE5MjRhNzRlYWUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_1aee86e1fe074c92b823686612ce936d",
-      "statement": "Стартовая реализация содержит главную с локальным Hero и инфраструктуру; доменные модули, продуктовые use cases и Server Actions описаны как правила развития, а API runtime fixture не является маршрутом.",
-      "evidence": [
-        {
-          "resource": "repo://ARCHITECTURE.md#L224-L230",
-          "version": "repo-lines-v1:sha256:28502c54ed8075b2184fca33f161e20748e95865efaed908fd8be55b71acb051:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU4N2M3MjliNzk2OGM5NWFjYjExMDFkNTZiZTQ3OWRlODljMjkzMjdjNmVhODJlMjg3ODhlMmI2MjJmMDI1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEwNjc1ZTY5MGEwMzQ3YTEzZmQxMTY4MDBlNjk0ZGNmZTAxNWViNzNhMDI5MDgzZGRlZTRiMzA3N2NmM2EyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUzNjY1NjMwYTNmNDVhODNhYzEzZmU1ZDY5MzQ0ZjgyNjFmMWM1NTRhNWRlMWNiZjE1ZmZlNDhiZGE0ZmJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVjMDFhYjhjM2Q2M2I4ZDk3ZjNjZjE5Y2UxMzBiOGRhN2Q0OGFlNjQ5ZWVmYTEyYWNlNDhhM2JhZGZiZGQxYyJ9"
-        },
-        {
-          "resource": "repo://app/(public)/(home)/_components/hero.tsx",
-          "version": "repo-file-v1:sha256:1b83cc36fcaf9d793d4fd257c09a993dd11782bf3d8eabb013f582fb17c0bac4"
-        },
-        {
-          "resource": "repo://app/(public)/(home)/page.tsx",
-          "version": "repo-file-v1:sha256:88afaa5d1b786208d9ec7a8336729055d7cb07d66fa930a5fce9478649c28470"
-        }
-      ]
-    },
-    {
-      "id": "claim_0840c3291e62435aaa36648e7724aacc",
-      "statement": "check:imports проверяет прямые и транзитивные зависимости слоёв и публичные входы; чистый слой определяется domain/application каталогом или начальным @architecture маркером.",
-      "evidence": [
-        {
-          "resource": "repo://tools/check-imports.mjs#L242-L303",
-          "version": "repo-lines-v1:sha256:3f9bc6033aa01d2ccd8126999fc29d11d1e21f6050931ec75ff4bed3e002d3b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYWNiMjk4NWYzNTkwOGJjZGIxMmI0MDAwZGZmMTU4NjE3MDJjNzgxMjAwOTVkMTExMGI4N2ZkMTY1ZjIyZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZDRjYTJlZTMyYjBkMWJkYjllYTU2OGZhMzYzNjUwZmNmYmIyMjhlNGNhMGMyYjk2MTdkZGYzZTU1YmFiNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZDdkMmJkM2Y5ZWI2OGFjZTYyNzQyYjE4NTA3ZTA3NzY4YTMzYjg1YjBkYWUyNmJiMzZhZjg0OTUwNDY1MTUifQ"
-        },
-        {
-          "resource": "repo://tools/check-imports.mjs#L7-L95",
-          "version": "repo-lines-v1:sha256:fda78deea369f81ebd86271288dde95b8f109386008456e33ac33bfbc5b0f43d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNjk4ZTliMTcwYjY5ZjVkYTcxNDBkZmMwY2M3NWUxZmI5MjYxODRlOGNmMmZiODEwM2U0ZDkxZjc0ZmJkMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYzhlZWJkNDgxMDdlOTU1MTBjMWQxYWYxOWZkOGY4OTRkNjJjZGYwMmNlMzJlNmYwODczYjkzNGM5MWNlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NmU0OTBjOTg1MWI0YTZlNjAzMjkxYmYwM2QwZWJkNDMyOTM2NDdiNjFjYTg0ZDk4YWUyNzhlNzNiNGY3NTQifQ"
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f9ddd9dccfdce5dff7d4420f52391927905c941dcce20f64fe098c0291056a6f"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:55:30.306Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

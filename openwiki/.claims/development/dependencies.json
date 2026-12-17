@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f3c6d9ebf794a6cb9c809ab485cddd8825bdb7194326d13103af13610ef5c1d",
+  "claims": [
+    {
+      "id": "claim_00cb253b38764488aa59f427b434c7d5",
+      "statement": "npm run deps:check показывает patch- и minor-обновления, включая зависимости с точными версиями, без записи в манифест.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L19-L19",
+          "version": "repo-lines-v1:sha256:8e6165eca3f00c933dddcab47a3c3b868fa3834f79ff6b49a792b4945494d1fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU2MTY1ZWNhM2YwMGM5MzNkZGRjYWI0N2EzYzNiODY4ZmEzODM0Zjc5ZmY2YjQ5YTc5MmI0OTQ1NDk0ZDFmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU2MTY1ZWNhM2YwMGM5MzNkZGRjYWI0N2EzYzNiODY4ZmEzODM0Zjc5ZmY2YjQ5YTc5MmI0OTQ1NDk0ZDFmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE0MjQzOGUwZWY2ZDVjZDM1N2U4N2MwNWIwMTFhNGFlNDFhNWY3M2E5Y2IzMGU5YTk3MTMyMDA4ODQxODNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzA3MzgxM2M1ZTBlODBiMzdiNDc5MThiZGFjYWUwMjcyN2JkZTI1MjFhZjQzYzhlNTRjMjQ1NzIwYWM2MWQ1YiJ9"
+        },
+        {
+          "resource": "repo://taze.config.ts",
+          "version": "repo-file-v1:sha256:935b3d4959b6c37524e4d1ec10c040b855a6be32d71cfd586af962257e2dbed4"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc2fc65803c0497eb57e5047c5545c60",
+      "statement": "npm run deps:update запускает интерактивный выбор Taze и установку выбранных обновлений.",
+      "evidence": [
+        {
+          "resource": "repo://.npmrc#L1-L3",
+          "version": "repo-lines-v1:sha256:6ffa9caa834d65dd1801ee9b7f1a55c434ace7ad937ade474233f275b2c51779:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU4NWNjNDYyZTc0MDU4NzYyNmJiY2JiMWMzZWQxYzQwYjI2ZTYyZWMwNzJlOGNiZDI3NjhmMjM5MTVjMjhlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA5M2JiMmZlZDU5ZDY5OWI3ZjlhNjJhNTIwM2NjMTk2MDU0YzYyNGU5YzM5YzZkOTA4YzllN2RiNWRkMjQ2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdkYmRhMDAxYjYyN2IzYTc5MmZiNjkyOTMwM2I1MTdmMDQ3ZjAzOTE2ZjJjNTUyMjdlODEyMTZkMzhhMjAwOCJ9"
+        },
+        {
+          "resource": "repo://package-lock.json",
+          "version": "repo-file-v1:sha256:69425a9cf9b987b7796b62f13949aa8cdd129c5aeded61053ab1b80d13de9e7a"
+        },
+        {
+          "resource": "repo://package.json#L20-L20",
+          "version": "repo-lines-v1:sha256:44bf37e5bdfcaeb61bb1067511d394b6f59fc540f1619d33f4c4a578672f2fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRiZjM3ZTViZGZjYWViNjFiYjEwNjc1MTFkMzk0YjZmNTlmYzU0MGYxNjE5ZDMzZjRjNGE1Nzg2NzJmMmZkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRiZjM3ZTViZGZjYWViNjFiYjEwNjc1MTFkMzk0YjZmNTlmYzU0MGYxNjE5ZDMzZjRjNGE1Nzg2NzJmMmZkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWMyY2ZlMDI4YmQ0NGQyMWEyYjljYmNmMzIyNjNlMGVkOGQ2MGE2ODQ5OGFlNGZlY2JjZTE1NzlkMWJlYTljMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQxODQxZTYwNGVjY2Y1YTc2MDgxYzNmZjZlYzJhYzBlMThjMmNlNjgyZjUxY2UwMzY4MzVjYjNiY2ZmYjgyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_37f440d24f544d0494350af70c169876",
+      "statement": "Конфигурация Taze исключает overrides, версию Node.js и GitHub Actions из обновления.",
+      "evidence": [
+        {
+          "resource": "repo://taze.config.ts",
+          "version": "repo-file-v1:sha256:935b3d4959b6c37524e4d1ec10c040b855a6be32d71cfd586af962257e2dbed4"
+        }
+      ]
+    },
+    {
+      "id": "claim_085940b615c04f498b4723f29515cb51",
+      "statement": "Taze применяет период ожидания после публикации версии. Его значение задаёт taze.config.ts.",
+      "evidence": [
+        {
+          "resource": "repo://taze.config.ts",
+          "version": "repo-file-v1:sha256:935b3d4959b6c37524e4d1ec10c040b855a6be32d71cfd586af962257e2dbed4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-17T15:07:48.284Z"
+  }
+}

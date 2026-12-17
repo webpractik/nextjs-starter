@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:05df5f69fb9a5e08fc7178ae755ad84b59e8e87ff35ddfc44c75b122ed7feef8",
+  "pageVersion": "sha256:019400152aa2181684ba64c0579d0d5a35e391277b7354a27101b4d5738deaff",
   "claims": [
     {
       "id": "claim_634c4a9ae16f431e9759fc20221b1d3c",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://next.config.ts",
-          "version": "repo-file-v1:sha256:e2a14ed51741f10b34748290f05ecfe730dbc92cbd956a28c23a87a5579984e3"
+          "version": "repo-file-v1:sha256:df49e54c347b2ad25a5bff19cf2797b136c386862ca26393981d17316e77a268"
         },
         {
           "resource": "repo://src/api/client-config.ts",
@@ -18,11 +18,15 @@
     },
     {
       "id": "claim_41a9416a376143ffa2bc5c8e83ac9ec3",
-      "statement": "Proxy передаёт request header x-url для выбора режима моков; обычный Response прерывает цепочку.",
+      "statement": "Next.js Proxy передаёт x-url, чтобы runtime mocks могли определить маршрут страницы.",
       "evidence": [
         {
-          "resource": "repo://src/proxy/chain.ts",
-          "version": "repo-file-v1:sha256:bbd051e285eed07f27877b7758024906be0fac294d6e9453909ef783d8af38d0"
+          "resource": "repo://proxy.ts",
+          "version": "repo-file-v1:sha256:d68be39f8ff7c0892f92eb8a9e4ac12ed9ccf437004039d42fde3ffbb58ebd72"
+        },
+        {
+          "resource": "repo://src/mock-mode/runtime.ts",
+          "version": "repo-file-v1:sha256:67b94c43e89c8c4c593f92c75196955525e783de949611dac3d27ca1b3dee0bf"
         },
         {
           "resource": "repo://src/proxy/inject-headers.ts",
@@ -33,6 +37,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:52:45.490Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

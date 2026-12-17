@@ -35,8 +35,12 @@ Petstore в контракте показывает структуру API. Са
 | ----------------------------- | ---------------------------------------------------------------------------------------- |
 | `npm run dev`                 | Разработка с Turbopack                                                                   |
 | `npm run build`               | Production-сборка с `output: 'standalone'`                                               |
+| `npm run deps:check`          | [Проверка обновлений в Taze](openwiki/development/dependencies.md) без изменения файлов  |
+| `npm run deps:update`         | Интерактивный выбор и установка обновлений                                               |
 | `npm run verify:fast`         | Структура файлов, границы импортов, форматирование, lint и TypeScript                    |
 | `npm run test`                | Все проекты Vitest. По отдельности их запускают `test:unit` и `test:component`           |
+| `npm run test:mutation`       | [Мутационное тестирование со Stryker](openwiki/testing/stryker.md) в проекте `unit`      |
+| `npm run test:property`       | Только [проверки свойств с fast-check](openwiki/testing/fast-check.md) в проекте `unit`  |
 | `npm run test:e2e`            | Playwright со своим сервером разработки. Порт `3108`, переопределение через `FRONT_PORT` |
 | `npm run test:e2e:production` | Свежая standalone-сборка, E2E и проверка предзагрузки ссылок                             |
 | `npm run verify`              | `verify:fast`, Knip, JSCPD, Vitest и E2E с сервером разработки                           |

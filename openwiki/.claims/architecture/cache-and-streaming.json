@@ -1,24 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7d9b6c17eb227941d858b34f6cce815cf5b64a735d9e9acc4e1acb196ea2fb26",
+  "pageVersion": "sha256:69bf6c013fa0a0a4be20970f5c4314b9f00ccb4fdc038f8c96bb8000f7a91c75",
   "claims": [
     {
       "id": "claim_2e16e60c160d4172b4d3943e9a46e040",
-      "statement": "Cache Components включены; React Compiler включается только в production.",
+      "statement": "В проекте включены Cache Components.",
       "evidence": [
         {
           "resource": "repo://next.config.ts",
-          "version": "repo-file-v1:sha256:e2a14ed51741f10b34748290f05ecfe730dbc92cbd956a28c23a87a5579984e3"
-        }
-      ]
-    },
-    {
-      "id": "claim_2935b49c3f684815a98cea4c79519d3b",
-      "statement": "QueryClient создаётся отдельно для серверных вызовов и переиспользуется в браузере; staleTime равен 60 секундам.",
-      "evidence": [
-        {
-          "resource": "repo://src/utils/get-query-client.ts",
-          "version": "repo-file-v1:sha256:4b4a9de7b04a41cd0f9d1f66a7212313926b106e73e7e3bfda9388a0d649670b"
+          "version": "repo-file-v1:sha256:df49e54c347b2ad25a5bff19cf2797b136c386862ca26393981d17316e77a268"
         }
       ]
     },
@@ -28,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://next.config.ts",
-          "version": "repo-file-v1:sha256:e2a14ed51741f10b34748290f05ecfe730dbc92cbd956a28c23a87a5579984e3"
+          "version": "repo-file-v1:sha256:df49e54c347b2ad25a5bff19cf2797b136c386862ca26393981d17316e77a268"
         },
         {
           "resource": "repo://src/api/codegen/query.ts",
@@ -38,21 +28,17 @@
     },
     {
       "id": "claim_3a0c2662928e46b3ab632157bb62ec81",
-      "statement": "Стандартный apiFetch на сервере может читать next/headers для runtime mock mode и mock scenario; Config позволяет явно переопределить fetch.",
+      "statement": "Серверный транспорт API может читать заголовки запроса для runtime mocks. Общее кешируемое чтение может использовать транспорт, который не обращается к этим заголовкам.",
       "evidence": [
         {
-          "resource": "repo://src/api/client-config.ts#L151-L156",
-          "version": "repo-lines-v1:sha256:591732b9881818b3c89f5d9270ffa747cd4a5f1289a18753da6950a84a6b4f2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiNTdkOGZhYTMyNDdkYTNmYTFjNTEzMjEwMjZjOTk2NGM3MDM3MzVkNjZlNjdlMzYzN2Q1YTFhODQyYzk2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRlMmM3YjBjZmZlYjRjNTQ5MTg1MzFkYjUzM2JhMzIzZThlMzFiMjM4MGFlODViNjM2ZWZlODYxMjRmM2Y1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
-        },
-        {
-          "resource": "repo://src/api/client-config.ts#L44-L104",
-          "version": "repo-lines-v1:sha256:a753a6794ba211003e47b0ec400f124dfe839584daf37cc36ec03c57b15a109d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NDdhMmU3OWQ0ZjA3MzVhMWEzNWM5N2UyOTE5NTdiNGU4Yjk2ZThhY2MyNDZiOGE1YjMyZTQ3OWZiMzhlZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmRhMTQ2ZWVmMWYwMzY1MGE4YWMwM2M2YjM5NmVmOThlMjg5ZGJkMmM4YWIwM2VkNzQ0NGIzMzcyZWRlYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiNGU5ODk1ZTRkN2FkOTRlM2IzN2Q0NGRlZjEwMjc5YzVlNWIxYjkxOWY2N2VkYWFjZTJiYTYzMWNhYjJkMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3NDE5NzQyNGNhNTc1NzczYmE5OTZjY2RkNDM1MWMyM2UwODE0MDViZTI2MGRjNTdhOGZhYjNjYzlmMjljNjcifQ"
+          "resource": "repo://src/api/client-config.ts",
+          "version": "repo-file-v1:sha256:041d8247d261d484660f67b6dab3c61b125fa9c1a3165951191496301a441141"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:55:30.306Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

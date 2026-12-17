@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b3bcde5e47359f4c7768fc056e0d332e517878ec8ced1c8144f9ef66caba3adc",
+  "pageVersion": "sha256:7dac7c4ccb0ec62110e2e931992e874952f9b7fee9c6ec65dc3c01f3c18fdbfa",
   "claims": [
     {
       "id": "claim_16013487ee214433a1ef20bf41e0b042",
-      "statement": "Robots запрещает индексацию всего сайта, manifest и root metadata содержат стартовые названия, sitemap содержит один публичный URL.",
+      "statement": "В стартере индексация закрыта по умолчанию. Metadata приложения, manifest, robots и sitemap нужно проверить перед публикацией.",
       "evidence": [
         {
           "resource": "repo://app/layout.tsx",
@@ -54,21 +54,21 @@
     },
     {
       "id": "claim_7ee9fbf62eb8425695c8d142b8b306fb",
-      "statement": "Stories и component tests размещаются в отдельных зеркальных деревьях stories и tests/component, их структуру проверяет check:structure.",
+      "statement": "Для общих компонентов используйте зеркальные пути stories и component tests. Размещение проверяет check:structure.",
       "evidence": [
         {
-          "resource": "repo://ARCHITECTURE.md#L162-L192",
-          "version": "repo-lines-v1:sha256:349b71ad9e4cad2dc883ba89f6f9454b32850d8c8d99c5e59f4e22a3a5690e21:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OWU2NWVkNzU2MDhjOTRjY2VmOWRhZmU0ZTdhNDQ2ZjVlY2RmMTdlYTUwZDQ1YTVkZTQwZTkzMzk3YWI1NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNTY3OWQ0NWVmYTg2MjQxM2JjNmY3MzI0ZjAxOGQxMGQwZTNmNGFiNjkxOGExNjYwNjQ1MzMwYWMxMWNmMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZDdjZDU4MTJhNzJlYjAxYzgxMWM1MDNlNTRjMTc3ZjI2ZmEzOTBlZmUyMTVkZjhhOTdjMjY2MGM0ZmIzMDYifQ"
+          "resource": "repo://ARCHITECTURE.md",
+          "version": "repo-file-v1:sha256:a1447559b177d7016a74f0dfdc25f4e8b4f14a119dcd6a20e5749a8f006a9329"
         },
         {
-          "resource": "repo://package.json#L18-L36",
-          "version": "repo-lines-v1:sha256:333a83300a1b3c39edd6fcdfc9b86729b3b64d50c22b9ca2ed6dd6b582277e61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OTExZDEzZGE0MGI1NjA4ZDkxYzRiY2EwYTBiNDM5NmMwYjIyNTMzNjk3MDk0MGY1MThlYWQ2NjFmZDEwY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MzMxMWFiYmIwYTI1MDFiODljYTMxODkxOGMxM2Y4NmUwMjliNGNiNjA5NWY4NGZhOWU4NjU2ZWIwMGJjMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYmIzZmE3NjBjM2NlM2ZjYWM1NTA1NjdiYTBhNjY4ZDA1ZTU0YzMwMjQ5YjE0YWM5N2MwNmU4NThlZDg2OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMzFiNzFhYzNkMTA5YmM0MzBjNDA3MzBlZmYzNWMyZWQyMGZmNGU3MzljYzA3OWUyNWVlMTAwODE2NWVlNDQifQ"
+          "resource": "repo://tools/check-structure.mjs",
+          "version": "repo-file-v1:sha256:8be2cd64864fe2258572e490ee4b559c5ef7b0b9af47dfc60e9d423db3b9cdbe"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:52:45.490Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

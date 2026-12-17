@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:582956fb738c3a3bec42b3f479d5e5f29410d943616fe99d85e491f456366ef0",
+  "claims": [
+    {
+      "id": "claim_a7d1221411114b4cbc5ec7163d53e949",
+      "statement": "test:mutation запускает Stryker для исходников из mutate в конфигурации проекта.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:f9ddd9dccfdce5dff7d4420f52391927905c941dcce20f64fe098c0291056a6f"
+        },
+        {
+          "resource": "repo://stryker.config.json",
+          "version": "repo-file-v1:sha256:87e2d9f8578597d277b3b4b32da93a9c9bb1a4c19e2342c172ff19e8bf1da9c0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c37f724f54f14e2498e631bfb8b94d3b",
+      "statement": "При запуске Stryker Vitest использует unit-проект и .env.example.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:462c43d77afcae00d89070f9b7217fb01ddf4fbd389dd4545235595d36941b7f"
+        }
+      ]
+    },
+    {
+      "id": "claim_260364ef57e14b4b9aa986e1de6db114",
+      "statement": "Stryker пишет HTML и JSON отчёты в coverage/stryker и хранит состояние incremental отдельно.",
+      "evidence": [
+        {
+          "resource": "repo://stryker.config.json",
+          "version": "repo-file-v1:sha256:87e2d9f8578597d277b3b4b32da93a9c9bb1a4c19e2342c172ff19e8bf1da9c0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-17T15:07:48.284Z"
+  }
+}

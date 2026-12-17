@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fc7738a32d1b243fd61fdb40fe97c44c8233cd213c318cd175b9f64cce253419",
+  "pageVersion": "sha256:7257878240330cefe1eb7e7a171bde3f2963577a564ec40b38b4c690f6517163",
   "claims": [
     {
       "id": "claim_b1d48394989a413f84a0a3673bb0f082",
-      "statement": "Сервер регистрирует OpenTelemetry с APP_NAME, а Sentry инициализирует в Node runtime; клиентский Sentry работает только в production.",
+      "statement": "Сервер отправляет трассировки через OpenTelemetry. Браузерный Sentry включается в production.",
       "evidence": [
         {
           "resource": "repo://instrumentation-client.ts",
@@ -18,7 +18,7 @@
     },
     {
       "id": "claim_9e40529fa9224b3ca182fe99a0940659",
-      "statement": "Health и readiness возвращают статический OK, метрики отдают общий локальный registry Prometheus.",
+      "statement": "Health и readiness подтверждают доступность обработчиков. /api/metrics отдаёт метрики процесса в формате Prometheus.",
       "evidence": [
         {
           "resource": "repo://app/api/health/route.ts",
@@ -31,10 +31,6 @@
         {
           "resource": "repo://app/api/ready/route.ts",
           "version": "repo-file-v1:sha256:7958660199146d15ba4da4969e41ce349536ad537040b9dfd295e857ed642b6e"
-        },
-        {
-          "resource": "repo://src/observability/metrics.ts",
-          "version": "repo-file-v1:sha256:ba4c7a94a0955dc26794ab06f2af33e1379b098b98e4cf751edfff3238ddb685"
         }
       ]
     },
@@ -50,25 +46,21 @@
     },
     {
       "id": "claim_211a4f58c3bb4cdc8d5b5aa02bf9595f",
-      "statement": "Route и global error handlers отправляют captureException в Sentry, а production CSP connect-src ограничивает исходящие browser-соединения.",
+      "statement": "Браузерная CSP может блокировать отправку событий в Sentry. Проверьте сетевой запрос и получение события в нужном окружении.",
       "evidence": [
-        {
-          "resource": "repo://app/(public)/(home)/error.tsx",
-          "version": "repo-file-v1:sha256:2e4960aab45ff0afaeb55d0a03ceb19b103014134741f8cdf631b86c68a9d2e4"
-        },
-        {
-          "resource": "repo://app/global-error.tsx",
-          "version": "repo-file-v1:sha256:a0fd265043e31cac27095e858c859b28fd72f0fddf5c4b56614dcdf866ff2e94"
-        },
         {
           "resource": "repo://headers.ts",
           "version": "repo-file-v1:sha256:8e48152fc6b69ca766e4d1eaf552ed61900c1d7824143e90ae9059992ff4079f"
+        },
+        {
+          "resource": "repo://instrumentation-client.ts",
+          "version": "repo-file-v1:sha256:9371804de6a3ed8eb4554e4a3d8c4494e2e624c4b3f4ca5e7e5a7691800cb3fa"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:01:48.263Z"
+    "at": "2026-12-17T15:07:48.284Z"
   }
 }

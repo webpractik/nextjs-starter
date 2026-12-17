@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bf2aff881ba60d9abd114223055fa4edac4603b742b7aedb36f90e0f703381df",
+  "pageVersion": "sha256:6f25251145ccf2b605c99c70ec5f97f23812f622c4e0bc0776a9bc7fc2071cc1",
   "claims": [
     {
       "id": "claim_1f68b26247c846e8be994820b73c382e",
-      "statement": "Проект требует Node.js ^26.13.1 и npm 11.x; разработка запускается next dev --turbo из одного корневого manifest.",
+      "statement": "Версию Node.js для локальной установки задаёт .node-version, поддерживаемые версии Node.js и npm определены в package.json. Разработка запускается через npm run dev.",
       "evidence": [
         {
+          "resource": "repo://.node-version",
+          "version": "repo-file-v1:sha256:5c293036fc0a61ad76e15d85f454c3c7cec157e181e035b69f95058a2c239144"
+        },
+        {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:81b1b625cddfa7f91097b440e88ead198b4461610aa9aa72ab7e147d53350919"
+          "version": "repo-file-v1:sha256:f9ddd9dccfdce5dff7d4420f52391927905c941dcce20f64fe098c0291056a6f"
         }
       ]
     },
@@ -47,6 +51,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-16T15:55:30.306Z"
+    "at": "2026-12-17T15:15:44.362Z"
   }
 }
