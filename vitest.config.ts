@@ -1,8 +1,11 @@
 // https://vitest.dev/config/
+import type { TestProjectConfiguration } from 'vitest/config'
+
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseEnv } from 'node:util'
 
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { playwright } from '@vitest/browser-playwright'
 import svgr from 'vite-plugin-svgr'
@@ -13,10 +16,8 @@ const nextNavigationMock = fileURLToPath(
 )
 const nextScriptMock = fileURLToPath(new URL('src/tests/mocks/next-script.tsx', import.meta.url))
 const nextImageMock = fileURLToPath(new URL('src/tests/mocks/next-image.tsx', import.meta.url))
-const vitestRunnerCompatibility = fileURLToPath(
-    new URL('src/tests/mocks/vitest-runner.ts', import.meta.url),
-)
-const dotEnvPath = new URL('.env', import.meta.url)
+const isStryker = process.env.STRYKER_MUTATOR_WORKER !== undefined
+const dotEnvPath = new URL(isStryker ? '.env.example' : '.env', import.meta.url)
 
 const testExclude = [
     '**/.next/**',
@@ -66,8 +67,42 @@ const testProcessEnvironment: Partial<NodeJS.ProcessEnv> = {
     ...testEnvironment,
 }
 
+const unitProject = {
+    extends: true,
+    test: {
+        name: 'unit',
+        exclude: testExclude,
+        environment: 'node',
+        include: ['tests/unit/**/*.test.{ts,tsx}'],
+        setupFiles: isStryker
+            ? ['./src/tests/setup-env.ts']
+            : ['./src/tests/setup-env.ts', './src/tests/setup-allure-unit.ts'],
+    },
+} satisfies TestProjectConfiguration
+
+const componentProject = {
+    extends: true,
+    test: {
+        name: 'component',
+        exclude: [...testExclude, '**/*.unit.test.{ts,tsx}'],
+        browser: {
+            enabled: true,
+            headless: true,
+            instances: [{ browser: 'chromium' }],
+            provider: playwright(),
+        },
+        include: ['tests/component/**/*.test.{ts,tsx}'],
+        setupFiles: [
+            './src/tests/setup-env.ts',
+            './src/tests/setup-browser.ts',
+            './src/tests/setup-allure-component.ts',
+        ],
+    },
+} satisfies TestProjectConfiguration
+
 export default defineConfig({
     plugins: [
+        tailwindcss(),
         react(),
         svgr({
             include: '**/*.svg',
@@ -126,43 +161,15 @@ export default defineConfig({
             json: './test-results/vitest.json',
             junit: './test-results/vitest.junit.xml',
         },
-        projects: [
-            {
-                extends: true,
-                test: {
-                    name: 'unit',
-                    exclude: testExclude,
-                    environment: 'node',
-                    include: ['tests/unit/**/*.test.{ts,tsx}'],
-                    setupFiles: ['./src/tests/setup-env.ts', './src/tests/setup-allure-unit.ts'],
-                },
-            },
-            {
-                extends: true,
-                test: {
-                    name: 'component',
-                    exclude: [...testExclude, '**/*.unit.test.{ts,tsx}'],
-                    browser: {
-                        enabled: true,
-                        headless: true,
-                        instances: [{ browser: 'chromium' }],
-                        provider: playwright(),
-                    },
-                    include: ['tests/component/**/*.test.{ts,tsx}'],
-                    setupFiles: [
-                        './src/tests/setup-env.ts',
-                        './src/tests/setup-browser.ts',
-                        './src/tests/setup-allure-component.ts',
-                    ],
-                },
-            },
-        ],
-        reporters: [
-            'default',
-            'junit',
-            'json',
-            ['allure-vitest/reporter', { resultsDir: './allure-results' }],
-        ],
+        projects: isStryker ? [unitProject] : [unitProject, componentProject],
+        reporters: isStryker
+            ? []
+            : [
+                  'default',
+                  'junit',
+                  'json',
+                  ['allure-vitest/reporter', { resultsDir: './allure-results' }],
+              ],
         restoreMocks: true,
         unstubGlobals: true,
     },
@@ -190,7 +197,6 @@ export default defineConfig({
     },
     resolve: {
         alias: [
-            { find: /^@vitest\/runner$/, replacement: vitestRunnerCompatibility },
             { find: /^next\/navigation$/, replacement: nextNavigationMock },
             { find: /^next\/script$/, replacement: nextScriptMock },
             { find: /^next\/image$/, replacement: nextImageMock },

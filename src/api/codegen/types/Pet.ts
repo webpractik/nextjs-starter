@@ -6,14 +6,12 @@ export type Pet = {
     /**
      * @example
      *     pet_01j1a2b3c4
-     * @type string
      * @minLength 1
      */
     id: string
     /**
      * @example
      *     Pixel
-     * @type string
      * @minLength 1
      * @maxLength 120
      */
@@ -23,8 +21,6 @@ export type Pet = {
      *
      * @example
      *     available
-     *
-     * @type string
      */
     status: PetStatus2
     /**
@@ -32,8 +28,6 @@ export type Pet = {
      *
      * @example
      *     2026-07-31T09:00:00Z
-     *
-     * @type string
      */
     createdAt: string
 }

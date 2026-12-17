@@ -10,9 +10,10 @@ export default defineConfig({
     plugins: [
         pluginTs({
             enum: { constCasing: 'pascalCase', type: 'asConst', typeSuffix: '' },
+            operations: 'export',
             output: { barrel: { type: 'named' }, path: 'types' },
         }),
-        pluginZod({ output: { barrel: { type: 'named' }, path: 'schemas' } }),
+        pluginZod({ meta: 'schema', output: { barrel: { type: 'named' }, path: 'schemas' } }),
         pluginClient({
             importPath: '../../client',
             output: { barrel: { type: 'named' }, path: 'clients' },

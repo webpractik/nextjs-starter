@@ -160,15 +160,15 @@ async function normalizeSchemas(contract: ContractModel, outputDirectory: string
                 `types/${pascalCase(operation.operationId)}.ts`,
             )
             const source = await readFile(typePath, 'utf8')
-            const declaration = `export type ${name} = unknown;`
+            const declaration = new RegExp(`^export type ${name} = unknown;?$`, 'm')
 
-            if (!source.includes(declaration)) {
+            if (!declaration.test(source)) {
                 throw new Error(`Bodyless response type shape changed: ${name}`)
             }
 
             await writeFile(
                 typePath,
-                source.replace(declaration, `export type ${name} = undefined;`),
+                source.replace(declaration, `export type ${name} = undefined`),
             )
             const schemaPath = path.join(schemaDirectory, `${operation.operationId}Schema.ts`)
             const schema = await readFile(schemaPath, 'utf8')

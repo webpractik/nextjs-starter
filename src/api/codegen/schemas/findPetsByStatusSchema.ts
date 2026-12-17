@@ -38,19 +38,7 @@ export const findPetsByStatusResponseSchema = findPetsByStatusStatus200Schema
 export const findPetsByStatusErrorSchema = findPetsByStatusStatus422Schema
 
 export const findPetsByStatusQuerySchema = z.object({
-    status: z
-        .array(petStatus2Schema)
-        .refine((items) => new Set(items).size === items.length, {
-            message: 'Array entries must be unique',
-        })
-        .optional()
-        .describe('Return pets matching any supplied status.'),
-    offset: z.int().min(0).optional().default(0).describe('Zero-based collection offset.'),
-    limit: z
-        .int()
-        .min(1)
-        .max(100)
-        .optional()
-        .default(20)
-        .describe('Maximum number of pets returned in one page.'),
+    status: findPetsByStatusQueryStatusSchema,
+    offset: findPetsByStatusQueryOffsetSchema,
+    limit: findPetsByStatusQueryLimitSchema,
 })

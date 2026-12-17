@@ -4,5 +4,4 @@ import * as z from 'zod'
 
 export const petStatus2Schema = z
     .enum(['available', 'pending', 'sold'])
-    .describe('Current lifecycle status of a pet.')
-    .meta({ examples: ['available'] })
+    .meta({ description: 'Current lifecycle status of a pet.', examples: ['available'] })

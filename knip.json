@@ -3,6 +3,7 @@
     "tags": ["-lintignore"],
     "ignore": [],
     "entry": [
+        "taze.config.ts",
         "tools/check-imports.d.mts",
         "tools/check-structure.d.mts",
         "tools/prepare-standalone.mjs",
@@ -22,7 +23,6 @@
         "src/tests/mocks/*.tsx",
         "src/constants/*.ts"
     ],
-    "ignoreDependencies": ["cssnano"],
     "vitest": {
         "config": ["vitest.config.ts"]
     },

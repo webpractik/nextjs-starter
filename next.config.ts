@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     experimental: {
         optimizePackageImports: ['react-use', 'lodash-es', 'lucide-react'],
         serverSourceMaps: true,
+        turbopackRustReactCompiler: isProd,
         useTypeScriptCli: true,
     },
     generateBuildId: () => `${nanoid()}-${new Date().toISOString()}`,
@@ -54,7 +55,13 @@ const nextConfig: NextConfig = {
             ],
         }
     },
-    turbopack: {},
+    turbopack: {
+        rules: {
+            '*.css': {
+                loaders: ['@tailwindcss/turbopack'],
+            },
+        },
+    },
     typedRoutes: true,
 }
 
@@ -71,7 +78,7 @@ function withSentry() {
             project: process.env.APP_NAME,
             sentryUrl: process.env.SENTRY_URL,
             silent: true,
-            sourcemaps: { deleteSourcemapsAfterUpload: true },
+            sourcemaps: { delete: true },
             telemetry: false,
             widenClientFileUpload: true,
         })

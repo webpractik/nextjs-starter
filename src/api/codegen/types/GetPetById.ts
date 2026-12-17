@@ -10,7 +10,6 @@ export type GetPetByIdPath = {
      * @example
      *     pet_01j1a2b3c4
      *
-     * @type string
      * @minLength 1
      */
     petId: string
@@ -18,11 +17,6 @@ export type GetPetByIdPath = {
 
 export type GetPetByIdStatus200 = Pet2
 
-/**
- * @example
- *     {"status":404,"code":"pet_not_found","title":"Pet not found","detail":"No pet exists for the supplied identifier."}
- * @type object
- */
 export type GetPetByIdStatus404 = Problem2
 
 export type GetPetByIdOptions = {

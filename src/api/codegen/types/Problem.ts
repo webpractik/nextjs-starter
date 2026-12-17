@@ -4,7 +4,6 @@ export type Problem = {
     /**
      * @example
      *     404
-     * @type integer
      * @minimum 400
      * @maximum 599
      */
@@ -12,21 +11,18 @@ export type Problem = {
     /**
      * @example
      *     pet_not_found
-     * @type string
      * @minLength 1
      */
     code: string
     /**
      * @example
      *     Pet not found
-     * @type string
      * @minLength 1
      */
     title: string
     /**
      * @example
      *     No pet exists for the supplied identifier.
-     * @type string | undefined
      */
     detail?: string
 }

@@ -21,5 +21,5 @@ export const updatePetErrorSchema = z.union([updatePetStatus404Schema, updatePet
 export const updatePetBodySchema = updatePet2Schema
 
 export const updatePetPathSchema = z.object({
-    petId: z.string().min(1).describe('Stable pet identifier.'),
+    petId: updatePetPathPetIdSchema,
 })

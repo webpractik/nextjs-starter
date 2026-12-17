@@ -7,14 +7,12 @@ export type PetPage = {
     /**
      * @example
      *     0
-     * @type integer
      * @minimum 0
      */
     offset: number
     /**
      * @example
      *     20
-     * @type integer
      * @minimum 1
      * @maximum 100
      */
@@ -22,7 +20,6 @@ export type PetPage = {
     /**
      * @example
      *     1
-     * @type integer
      * @minimum 0
      */
     total: number

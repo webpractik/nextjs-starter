@@ -10,8 +10,6 @@ export type FindPetsByStatusQuery = {
      *
      * @example
      *     ;['available', 'pending']
-     *
-     * @type array | undefined
      */
     status?: PetStatus2[]
     /**
@@ -21,7 +19,6 @@ export type FindPetsByStatusQuery = {
      *     0
      *
      * @default 0
-     * @type integer | undefined
      * @minimum 0
      */
     offset?: number
@@ -32,25 +29,14 @@ export type FindPetsByStatusQuery = {
      *     20
      *
      * @default 20
-     * @type integer | undefined
      * @minimum 1
      * @maximum 100
      */
     limit?: number
 }
 
-/**
- * @example
- *     {"items":[{"id":"pet_01j1a2b3c4","name":"Pixel","status":"available","createdAt":"2026-07-31T09:00:00Z"}],"offset":0,"limit":20,"total":1}
- * @type object
- */
 export type FindPetsByStatusStatus200 = PetPage2
 
-/**
- * @example
- *     {"status":422,"code":"validation_error","title":"Validation failed","detail":"Check the supplied parameters or request body."}
- * @type object
- */
 export type FindPetsByStatusStatus422 = Problem2
 
 export type FindPetsByStatusOptions = {

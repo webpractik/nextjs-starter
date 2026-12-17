@@ -15,5 +15,5 @@ export const deletePetResponseSchema = deletePetStatus204Schema
 export const deletePetErrorSchema = deletePetStatus404Schema
 
 export const deletePetPathSchema = z.object({
-    petId: z.string().min(1).describe('Stable pet identifier.'),
+    petId: deletePetPathPetIdSchema,
 })

@@ -10,9 +10,5 @@ export const createPet2Schema = z.object({
         .min(1)
         .max(120)
         .meta({ examples: ['Pixel'] }),
-    status: petStatus2Schema
-        .optional()
-        .default('available')
-        .describe('Current lifecycle status of a pet.')
-        .meta({ examples: ['available'] }),
+    status: petStatus2Schema.optional().default('available'),
 })

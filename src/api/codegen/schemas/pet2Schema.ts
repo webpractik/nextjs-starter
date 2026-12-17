@@ -14,8 +14,6 @@ export const pet2Schema = z.object({
         .min(1)
         .max(120)
         .meta({ examples: ['Pixel'] }),
-    status: petStatus2Schema
-        .describe('Current lifecycle status of a pet.')
-        .meta({ examples: ['available'] }),
+    status: petStatus2Schema,
     createdAt: z.iso.datetime().meta({ examples: ['2026-07-31T09:00:00Z'] }),
 })

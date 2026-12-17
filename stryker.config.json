@@ -1,0 +1,40 @@
+{
+    "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+    "testRunner": "vitest",
+    "tsconfigFile": "",
+    "mutate": [
+        "src/env/schemas.ts",
+        "src/mock-mode/runtime.ts",
+        "src/proxy/{chain,inject-headers}.ts",
+        "src/components/ui/form/fields/shared/field-*.ts",
+        "src/components/ui/sanitized-html/sanitized-html.tsx",
+        "src/api/{client,client-config,mock-client,mock-scenarios}.ts"
+    ],
+    "concurrency": 4,
+    "reporters": ["progress", "clear-text", "html", "json"],
+    "clearTextReporter": {
+        "reportMutants": false,
+        "reportTests": false
+    },
+    "htmlReporter": {
+        "fileName": "coverage/stryker/index.html"
+    },
+    "jsonReporter": {
+        "fileName": "coverage/stryker/mutation.json"
+    },
+    "incrementalFile": "coverage/stryker/incremental.json",
+    "tempDirName": "coverage/.stryker-tmp",
+    "ignorePatterns": [
+        ".*",
+        "!.env.example",
+        "allure-results",
+        "blob-report",
+        "coverage",
+        "dist",
+        "openwiki",
+        "playwright-report",
+        "report",
+        "storybook-static",
+        "test-results"
+    ]
+}

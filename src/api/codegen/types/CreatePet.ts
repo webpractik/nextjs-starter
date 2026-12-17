@@ -6,7 +6,6 @@ export type CreatePet = {
     /**
      * @example
      *     Pixel
-     * @type string
      * @minLength 1
      * @maxLength 120
      */
@@ -18,7 +17,6 @@ export type CreatePet = {
      *     available
      *
      * @default 'available'
-     * @type string | undefined
      */
     status?: PetStatus2
 }

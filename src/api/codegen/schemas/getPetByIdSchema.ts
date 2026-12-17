@@ -16,5 +16,5 @@ export const getPetByIdResponseSchema = getPetByIdStatus200Schema
 export const getPetByIdErrorSchema = getPetByIdStatus404Schema
 
 export const getPetByIdPathSchema = z.object({
-    petId: z.string().min(1).describe('Stable pet identifier.'),
+    petId: getPetByIdPathPetIdSchema,
 })

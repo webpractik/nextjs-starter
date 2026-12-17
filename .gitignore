@@ -8,6 +8,7 @@ dist
 .env
 .million
 storybook-static
+/.storybook/storybook.lock
 coverage-ts
 swagger.json
 swagger.yaml

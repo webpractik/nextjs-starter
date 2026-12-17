@@ -24,9 +24,6 @@ export const updatePet2Schema = z.pipe(
             .max(120)
             .optional()
             .meta({ examples: ['Pixel II'] }),
-        status: petStatus2Schema
-            .optional()
-            .describe('Current lifecycle status of a pet.')
-            .meta({ examples: ['available'] }),
+        status: petStatus2Schema.optional(),
     }),
 )

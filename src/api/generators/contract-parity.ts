@@ -4,9 +4,9 @@ import { adapterOas } from '@kubb/adapter-oas'
 
 export async function assertKubbContractParity(contract: ContractModel, bundlePath: string) {
     const adapter = adapterOas({ validate: false })
-    const ast = await adapter.parse({ type: 'path', path: bundlePath })
+    const { document, node: ast } = await adapter.parse({ type: 'path', path: bundlePath })
 
-    if (adapter.document?.openapi !== contract.openapi) {
+    if (document?.openapi !== contract.openapi) {
         throw new Error('Kubb changed the canonical OpenAPI version')
     }
 

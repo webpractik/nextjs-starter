@@ -6,7 +6,6 @@ export type UpdatePet = {
     /**
      * @example
      *     Pixel II
-     * @type string | undefined
      * @minLength 1
      * @maxLength 120
      */
@@ -16,8 +15,6 @@ export type UpdatePet = {
      *
      * @example
      *     available
-     *
-     * @type string | undefined
      */
     status?: PetStatus2
 }

@@ -6,18 +6,8 @@ import type { Problem2 } from './Problem2'
 
 export type CreatePetStatus201 = Pet2
 
-/**
- * @example
- *     {"status":422,"code":"validation_error","title":"Validation failed","detail":"Check the supplied parameters or request body."}
- * @type object
- */
 export type CreatePetStatus422 = Problem2
 
-/**
- * @example
- *     {"name":"Pixel","status":"available"}
- * @type object
- */
 export type CreatePetBody = CreatePet2
 
 export type CreatePetOptions = {

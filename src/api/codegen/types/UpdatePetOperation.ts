@@ -11,7 +11,6 @@ export type UpdatePetPath = {
      * @example
      *     pet_01j1a2b3c4
      *
-     * @type string
      * @minLength 1
      */
     petId: string
@@ -19,25 +18,10 @@ export type UpdatePetPath = {
 
 export type UpdatePetStatus200 = Pet2
 
-/**
- * @example
- *     {"status":404,"code":"pet_not_found","title":"Pet not found","detail":"No pet exists for the supplied identifier."}
- * @type object
- */
 export type UpdatePetStatus404 = Problem2
 
-/**
- * @example
- *     {"status":422,"code":"validation_error","title":"Validation failed","detail":"Check the supplied parameters or request body."}
- * @type object
- */
 export type UpdatePetStatus422 = Problem2
 
-/**
- * @example
- *     {"status":"sold"}
- * @type object
- */
 export type UpdatePetBody = UpdatePet2
 
 export type UpdatePetOptions = {
