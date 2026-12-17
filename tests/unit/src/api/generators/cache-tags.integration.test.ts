@@ -33,16 +33,19 @@ describe('интеграция генератора cache tags', () => {
         await runGenerator()
 
         const products = await readFile(path.join(outputDirectory, 'products.ts'), 'utf8')
+
         expect(products).toContain("export const productsTag = 'products' as const")
         expect(products).toContain('export function productTag(')
         expect(products).toContain('export async function revalidateProducts()')
         expect(products).toContain('export async function revalidateProduct(')
 
         const orders = await readFile(path.join(outputDirectory, 'orders.ts'), 'utf8')
+
         expect(orders).toContain("export const ordersTag = 'orders' as const")
         expect(orders).toContain('{ orderId: number }')
 
         const index = await readFile(path.join(outputDirectory, 'index.ts'), 'utf8')
+
         expect(index).toContain("export * as orders from './orders'")
         expect(index).toContain("export * as products from './products'")
     })

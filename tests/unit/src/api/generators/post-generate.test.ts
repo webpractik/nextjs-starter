@@ -11,6 +11,7 @@ export function fakePet(data?: Partial<Pet>) {
     return { name: faker.string.alpha(), status: fakeStatus(), ...data }
 }`
         const result = normalizeFaker(source)
+
         expect(result).toContain('options: FactoryOptions = {}')
         expect(result).toContain('(options.faker ?? defaultFaker).string.alpha()')
         expect(result).toContain('fakeStatus(options)')
@@ -22,11 +23,13 @@ export function fakePet(data?: Partial<Pet>) {
 export function fakeCreatePetResponse(data?: Partial<Pet>): Pet {
     return fakePet(data)
 }`
+
         expect(normalizeFaker(source)).toContain('return fakePet(options, data)')
     })
 
     it('не добавляет неиспользуемые параметры фабрикам пустого ответа', () => {
         const source = `export function fakeDeletePetResponse() { return undefined }`
+
         expect(normalizeFaker(source)).toContain(
             'fakeDeletePetResponse(_options: FactoryOptions = {})',
         )
@@ -34,6 +37,7 @@ export function fakeCreatePetResponse(data?: Partial<Pet>): Pet {
 
     it('останавливает генерацию, если upstream изменил ожидаемую структуру', async () => {
         await allure.story('Совместимость публичного API при миграции Kubb')
+
         expect(() => normalizeFaker('unrecognized factory')).toThrow('pinned generator shape')
     })
 })

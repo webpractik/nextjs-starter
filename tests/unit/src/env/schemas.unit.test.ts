@@ -21,6 +21,14 @@ describe('контракты URL переменных окружения', () =>
         expect(apiBaseUrlSchema.safeParse(value).success).toBe(false)
     })
 
+    it('объясняет ограничения формата базового URL API и пути BFF', () => {
+        const api = apiBaseUrlSchema.safeParse('https://backend.example.test/api/')
+        const bff = bffPathSchema.safeParse('bff-api')
+
+        expect(api.error?.issues[0]?.message).toMatch(/API base URL.*trailing slash/i)
+        expect(bff.error?.issues[0]?.message).toMatch(/BFF path.*start with.*\//i)
+    })
+
     it.each(['/bff-api', '/api/v1'])('принимает абсолютный BFF-путь %s', (value) => {
         expect(bffPathSchema.safeParse(value).success).toBe(true)
     })

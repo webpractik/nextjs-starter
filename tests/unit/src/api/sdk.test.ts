@@ -45,6 +45,7 @@ describe('публичный SDK', () => {
                 ? fetch.mock.calls[0][0].url
                 : String(fetch.mock.calls[0]?.[0] ?? ''),
         )
+
         expect(url.searchParams.getAll('status')).toStrictEqual(['available', 'sold'])
         expect(url.searchParams.get('offset')).toBe('40')
     })
@@ -59,7 +60,9 @@ describe('публичный SDK', () => {
 
             expect(result.data).toBeUndefined()
             expect(result.error).toStrictEqual(problem)
+
             const throwing = responseClient(Response.json(problem, { status }))
+
             await expect(
                 getPetById({
                     client: throwing.client,
@@ -73,9 +76,12 @@ describe('публичный SDK', () => {
     it('проверяет error payload схемой соответствующего HTTP status', async () => {
         const { client } = responseClient(Response.json({ status: 'invalid' }, { status: 404 }))
         const result = await getPetById({ client, path: { petId: 'missing' } })
+
         expect(result.error).toBeInstanceOf(ZodError)
         expect(result.data).toBeUndefined()
+
         const throwing = responseClient(Response.json({ status: 'invalid' }, { status: 404 }))
+
         await expect(
             getPetById({ client: throwing.client, path: { petId: 'missing' }, throwOnError: true }),
         ).rejects.toBeInstanceOf(ZodError)
@@ -85,9 +91,12 @@ describe('публичный SDK', () => {
         await allure.story('Совместимость публичного API при миграции Kubb')
         const { client } = responseClient(Response.json({ ...fakePet(), name: '' }))
         const result = await getPetById({ client, path: { petId: 'one' } })
+
         expect(result.error).toBeInstanceOf(ZodError)
         expect(result.data).toBeUndefined()
+
         const throwing = responseClient(Response.json({ ...fakePet(), name: '' }))
+
         await expect(
             getPetById({ client: throwing.client, path: { petId: 'one' }, throwOnError: true }),
         ).rejects.toBeInstanceOf(ZodError)
@@ -111,6 +120,7 @@ describe('публичный SDK', () => {
         await (operation === 'create'
             ? createPet({ body: { name: 'Pixel' }, client })
             : updatePet({ body: { name: 'Pixel' }, client, path: { petId: 'one' } }))
+
         expect(fetch.mock.calls[0]?.[1]?.body).toBe(JSON.stringify({ name: 'Pixel' }))
         expect(new Headers(fetch.mock.calls[0]?.[1]?.headers).get('content-type')).toBe(
             'application/json',

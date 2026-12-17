@@ -1,15 +1,16 @@
 import type { ProxyFn } from '../../../../src/proxy/chain'
 
-import { NextRequest } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { describe, expect, it } from 'vitest'
 
 import { chainProxy } from '../../../../src/proxy/chain'
 
 describe('цепочка прокси', () => {
     it('применяет прокси по порядку и передаёт промежуточный ответ следующему этапу', async () => {
-        const appendFirstStage: ProxyFn = (_request, response) => {
-            response.headers.set('x-proxy-stages', 'first')
-            return response
+        const firstStage: ProxyFn = (_request, response) => {
+            expect(response.headers.get('x-middleware-next')).toBe('1')
+
+            return NextResponse.next({ headers: { 'x-proxy-stages': 'first' } })
         }
 
         const appendSecondStage: ProxyFn = (_request, response) => {
@@ -17,7 +18,7 @@ describe('цепочка прокси', () => {
             return response
         }
 
-        const response = await chainProxy([appendFirstStage, appendSecondStage])(
+        const response = await chainProxy([firstStage, appendSecondStage])(
             new NextRequest('https://frontend.example.test/catalog'),
         )
 

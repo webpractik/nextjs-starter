@@ -27,8 +27,10 @@ describe('публичные Query factories', () => {
         const queryClient = new QueryClient()
 
         expect(first.queryKey).not.toStrictEqual(second.queryKey)
+
         await queryClient.query(first)
         await queryClient.query(second)
+
         expect(
             fetch.mock.calls.map(([input]) =>
                 input instanceof Request ? input.url : input.toString(),
@@ -37,6 +39,7 @@ describe('публичные Query factories', () => {
             'https://first.example.test/pets/one',
             'https://second.example.test/pets/one',
         ])
+
         queryClient.clear()
     })
 
@@ -66,8 +69,10 @@ describe('публичные Query factories', () => {
         const result = queryClient.query(options).catch((error: unknown) => error)
         await started.promise
         await queryClient.cancelQueries({ queryKey: options.queryKey })
+
         await expect(result).resolves.toBeInstanceOf(CancelledError)
         expect(fetch.mock.calls[0]?.[1]?.signal?.aborted).toBe(true)
+
         queryClient.clear()
     })
 
@@ -81,6 +86,7 @@ describe('публичные Query factories', () => {
 
         expect(options.queryKey[0]).toMatchObject({ path: { petId: 'one' }, tags: ['pets'] })
         await expect(queryClient.query(options)).resolves.toStrictEqual(pet)
+
         queryClient.clear()
     })
 
@@ -92,9 +98,11 @@ describe('публичные Query factories', () => {
             .mockResolvedValue(Response.json(problem, { status: 404 }))
         const client = createClient({ baseUrl: 'https://api.example.test', fetch })
         const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+
         await expect(
             queryClient.query(getPetByIdOptions({ client, path: { petId: 'missing' } })),
         ).rejects.toStrictEqual(problem)
+
         queryClient.clear()
     })
 
@@ -112,19 +120,23 @@ describe('публичные Query factories', () => {
         const status: PetStatus[] = ['available']
         const query = { client, headers: { 'x-test': 'pagination' }, query: { limit: 20, status } }
         const queryClient = new QueryClient()
+
         expect(findPetsByStatusInfiniteQueryKey(query)).not.toStrictEqual(
             findPetsByStatusQueryKey(query),
         )
+
         const result = await queryClient.infiniteQuery({
             ...findPetsByStatusInfiniteOptions(query),
             initialPageParam: 20,
             pages: 2,
             getNextPageParam: (page) => page.offset + page.limit,
         })
+
         expect(result.pageParams).toStrictEqual([20, 40])
 
         for (const [input, init] of fetch.mock.calls) {
             const url = new URL(input instanceof Request ? input.url : String(input))
+
             expect(url.searchParams.getAll('status')).toStrictEqual(['available'])
             expect(url.searchParams.get('limit')).toBe('20')
             expect(new Headers(init?.headers).get('x-test')).toBe('pagination')
@@ -142,7 +154,9 @@ describe('публичные Query factories', () => {
         const client = createClient({ baseUrl: 'https://api.example.test', fetch })
         const queryClient = new QueryClient()
         const mutation = new MutationObserver(queryClient, createPetMutation({ client }))
+
         await expect(mutation.mutate({ body: { name: 'Pixel' } })).resolves.toStrictEqual(pet)
+
         queryClient.clear()
     })
 })

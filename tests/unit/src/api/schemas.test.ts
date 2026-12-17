@@ -16,6 +16,7 @@ describe('схемы и Faker через публичные facets', () => {
     it('сохраняет ограничения, defaults и удаление дополнительных полей', async () => {
         await allure.story('Валидация публичных схем')
         const pet = mocks.fakePet({ faker: seededFaker(100) })
+
         expect(zPet.parse({ ...pet, extra: true })).toStrictEqual(pet)
 
         for (const invalid of [
@@ -75,6 +76,7 @@ describe('схемы и Faker через публичные facets', () => {
         await allure.story('Изоляция request-local Faker')
         const first = mocks.fakePetPage({ faker: seededFaker(100) })
         mocks.fakePetPage({ faker: seededFaker(999) })
+
         expect(mocks.fakePetPage({ faker: seededFaker(100) })).toStrictEqual(first)
     })
 })

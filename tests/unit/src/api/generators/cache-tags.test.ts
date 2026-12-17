@@ -81,6 +81,7 @@ describe('генератор cache tags', () => {
         )
 
         const products = renderCacheTagModule(models.get('products')!)
+
         expect(products).toContain("export const productsTag = 'products' as const")
         expect(products).toContain('export function productTag(')
         expect(products).toContain('updateTag(productTag(params))')

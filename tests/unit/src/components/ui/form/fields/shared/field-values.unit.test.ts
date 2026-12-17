@@ -11,6 +11,7 @@ import {
 
 it('преобразует строки и числа в текст, а пустые и объектные значения в пустую строку', async () => {
     await allure.story('Контракт общих полей формы')
+
     expect(fieldValueAsString('Apollo')).toBe('Apollo')
     expect(fieldValueAsString(42)).toBe('42')
     expect(fieldValueAsString(null)).toBe('')
@@ -20,6 +21,7 @@ it('преобразует строки и числа в текст, а пуст
 
 it('форматирует и разбирает числа, оставляя null и NaN пустыми', async () => {
     await allure.story('Контракт общих полей формы')
+
     expect(defaultNumberFormat(7)).toBe('7')
     expect(defaultNumberFormat(Number.NaN)).toBe('')
     expect(defaultNumberFormat(null)).toBe('')
@@ -28,6 +30,7 @@ it('форматирует и разбирает числа, оставляя nu
 
 it('не превращает объектные и логические значения в текст числового поля', async () => {
     await allure.story('Контракт общих полей формы')
+
     expect(defaultNumberFormat({ value: 7 })).toBe('')
     expect(defaultNumberFormat([7])).toBe('')
     expect(defaultNumberFormat(false)).toBe('')
@@ -37,6 +40,7 @@ it('не превращает объектные и логические зна�
 
 it('принимает только числовые значения ползунка и форматирует scalar и range', async () => {
     await allure.story('Контракт общих полей формы')
+
     expect(asSliderValue(40)).toBe(40)
     expect(asSliderValue([20, 80])).toStrictEqual([20, 80])
     expect(asSliderValue(['20', 80])).toBe(0)

@@ -41,6 +41,7 @@ describe('генератор мок-маршрутов', () => {
         })
 
         const source = renderMockRoutes(routes)
+
         expect(source).toContain(String.raw`pattern: /^\/pets\/[^/]+$/`)
         expect(source).toContain("method: 'DELETE'")
         expect(source).not.toContain('fakeDeletePetResponse204')

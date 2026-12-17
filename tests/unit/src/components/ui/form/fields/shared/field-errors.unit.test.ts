@@ -35,6 +35,12 @@ it('собирает пользовательские сообщения из в
     ])
 })
 
+it('пропускает неподдерживаемые примитивы и сохраняет соседние сообщения', () => {
+    expect(fieldErrorMessages(fieldWithErrors([1n, 'Required', Symbol('error')]))).toStrictEqual([
+        'Required',
+    ])
+})
+
 it('игнорирует пустые значения и объекты без строкового сообщения', () => {
     const emptyError = new Error('placeholder')
     emptyError.message = ''

@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
+    getBrowserMockScenario,
     getCookieValue,
     getHeaderValue,
     getPathnameFromUrl,
     getRequestMockScenario,
+    isBrowserRuntimeMockModeEnabled,
     isMockModePagePath,
     isRequestMockModeEnabled,
     isRuntimeMockFlagEnabled,
@@ -55,8 +57,24 @@ describe('runtime-режим моков', () => {
         expect(getHeaderValue(new Headers({ Cookie: 'from-headers' }), 'cookie')).toBe(
             'from-headers',
         )
-        expect(getHeaderValue([['COOKIE', 'from-tuples']], 'cookie')).toBe('from-tuples')
-        expect(getHeaderValue({ CoOkIe: 'from-object' }, 'cookie')).toBe('from-object')
+        expect(
+            getHeaderValue(
+                [
+                    ['Accept', 'application/json'],
+                    ['COOKIE', 'from-tuples'],
+                    ['cookie', 'second'],
+                ],
+                'cookie',
+            ),
+        ).toBe('from-tuples')
+        expect(
+            getHeaderValue({ Accept: 'application/json', CoOkIe: 'from-object' }, 'cookie'),
+        ).toBe('from-object')
+    })
+
+    it('возвращает null, если заголовка нет', () => {
+        expect(getHeaderValue([['Accept', 'application/json']], 'cookie')).toBeNull()
+        expect(getHeaderValue({ Accept: 'application/json' }, 'cookie')).toBeNull()
         expect(getHeaderValue(undefined, 'cookie')).toBeNull()
     })
 
@@ -75,5 +93,19 @@ describe('runtime-режим моков', () => {
         expect(getPathnameFromUrl('/preview/item?mode=compact')).toBe('/preview/item')
         expect(getPathnameFromUrl('http://[invalid')).toBeNull()
         expect(getPathnameFromUrl('')).toBeNull()
+        expect(getPathnameFromUrl(null)).toBeNull()
+        expect(getPathnameFromUrl(undefined)).toBeNull()
+    })
+
+    it('не находит браузерные настройки при серверном рендеринге', () => {
+        expect(isBrowserRuntimeMockModeEnabled()).toBe(false)
+        expect(getBrowserMockScenario()).toBeNull()
+    })
+
+    it('читает флаг и декодирует сценарий моков из cookie браузера', () => {
+        vi.stubGlobal('document', { cookie: 'mock-mode=true; mock-scenario=slow%20network' })
+
+        expect(isBrowserRuntimeMockModeEnabled()).toBe(true)
+        expect(getBrowserMockScenario()).toBe('slow network')
     })
 })

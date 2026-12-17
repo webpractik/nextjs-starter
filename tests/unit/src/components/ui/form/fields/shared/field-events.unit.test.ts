@@ -22,3 +22,12 @@ it('вызывает пользовательский onBlur до пометки
     expect(field.handleBlur).toHaveBeenCalledTimes(1)
     expect(calls).toStrictEqual(['consumer', 'field'])
 })
+
+it('помечает поле как затронутое без пользовательского onBlur', async () => {
+    await allure.story('Контракт общих полей формы')
+    const field = { handleBlur: vi.fn<() => void>() }
+
+    handleFieldBlur(field, undefined, { type: 'blur' })
+
+    expect(field.handleBlur).toHaveBeenCalledTimes(1)
+})
